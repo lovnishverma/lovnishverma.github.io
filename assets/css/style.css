@@ -212,6 +212,8 @@
             gap: 0.5rem;
             font-size: 1.5rem;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .brand-first {
@@ -1396,7 +1398,37 @@
         }
 
         /* RESPONSIVE DESIGN */
+        @media (max-width: 1180px) {
+            .nav-wrapper,
+            .navbar-menu {
+                gap: 1.25rem;
+            }
+        }
+
         @media (max-width: 1024px) {
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--background);
+                flex-direction: column;
+                padding: 2rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .navbar-menu.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
             .hero-container {
                 flex-direction: column;
                 text-align: center;
@@ -1425,29 +1457,6 @@
         }
 
         @media (max-width: 768px) {
-            .navbar-menu {
-                display: none;
-                position: absolute;
-                top: var(--header-height);
-                left: 0;
-                width: 100%;
-                background: var(--background);
-                flex-direction: column;
-                padding: 2rem;
-                border-bottom: 1px solid var(--border-color);
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-                gap: 1.5rem;
-                align-items: center;
-            }
-
-            .navbar-menu.active {
-                display: flex;
-            }
-
-            .mobile-toggle {
-                display: block;
-            }
-
             .btn-download span {
                 display: none;
             }
