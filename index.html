@@ -1785,7 +1785,12 @@
 
         function toggleAllProjects() {
             showAllProjects = !showAllProjects;
-            applyProjectVisibility(false);
+            if (!showAllProjects) {
+                applyProjectVisibility(true);
+                document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                applyProjectVisibility(false);
+            }
         }
 
         function filterProjects(cat, btn) {
