@@ -108,7 +108,7 @@
 }
 </script>
 
-    <link rel="stylesheet" href="assets/css/style.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261206b">
 
 </head>
 
@@ -1741,9 +1741,8 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- Theme-Matched Custom Cursor -->
+    <!-- Theme-Matched Cursor Halo -->
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
     <!-- JAVASCRIPT LOGIC & ANALYTICS -->
     <script>
@@ -2223,15 +2222,14 @@
             }, 6000);
         }
 
-        // 12. THEME-MATCHED CUSTOM CURSOR (Desktop mouse/trackpad only, zero idle RAF)
+        // 12. THEME-MATCHED CURSOR HALO (Keeps native OS pointer, desktop mouse/trackpad only)
         function initCustomCursor() {
             const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
             if (!canHover) return;
 
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const dot = document.getElementById('cursorDot');
             const ring = document.getElementById('cursorRing');
-            if (!dot || !ring) return;
+            if (!ring) return;
 
             let mouseX = -100;
             let mouseY = -100;
@@ -2241,7 +2239,7 @@
             let initialized = false;
 
             const interactiveSelector = 'a, button, .service-card, .project-card, .publication-card, .blog-card, .filter-btn, .dot, .tech-icon';
-            const nativeCursorSelector = 'input, textarea, select, iframe, .youtube-subscribe';
+            const hideHaloSelector = 'input, textarea, select, iframe, .youtube-subscribe';
 
             const renderRing = () => {
                 ringX += (mouseX - ringX) * 0.22;
@@ -2261,8 +2259,6 @@
             const onPointerMove = (e) => {
                 if (e.pointerType && e.pointerType !== 'mouse') {
                     if (initialized) {
-                        document.documentElement.classList.remove('custom-cursor-active');
-                        dot.classList.remove('cursor-visible');
                         ring.classList.remove('cursor-visible');
                         initialized = false;
                     }
@@ -2271,25 +2267,20 @@
 
                 mouseX = e.clientX;
                 mouseY = e.clientY;
-                dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
 
                 if (!initialized) {
                     initialized = true;
                     ringX = mouseX;
                     ringY = mouseY;
                     ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-                    document.documentElement.classList.add('custom-cursor-active');
-                    dot.classList.add('cursor-visible');
                     ring.classList.add('cursor-visible');
                 }
 
                 const el = e.target instanceof Element ? e.target : null;
-                const useNative = el ? Boolean(el.closest(nativeCursorSelector)) : false;
-                dot.classList.toggle('cursor-hidden', useNative);
-                ring.classList.toggle('cursor-hidden', useNative);
+                const shouldHide = el ? Boolean(el.closest(hideHaloSelector)) : false;
+                ring.classList.toggle('cursor-hidden', shouldHide);
 
-                const isHover = !useNative && el ? Boolean(el.closest(interactiveSelector)) : false;
-                dot.classList.toggle('is-hovering', isHover);
+                const isHover = !shouldHide && el ? Boolean(el.closest(interactiveSelector)) : false;
                 ring.classList.toggle('is-hovering', isHover);
 
                 if (reducedMotion.matches) {
@@ -2309,7 +2300,6 @@
             document.addEventListener('pointerup', () => ring.classList.remove('is-pressed'), { passive: true });
 
             document.addEventListener('mouseleave', () => {
-                dot.classList.remove('cursor-visible');
                 ring.classList.remove('cursor-visible');
                 if (rafId) {
                     cancelAnimationFrame(rafId);
@@ -2319,7 +2309,6 @@
 
             document.addEventListener('mouseenter', () => {
                 if (initialized) {
-                    dot.classList.add('cursor-visible');
                     ring.classList.add('cursor-visible');
                 }
             });
