@@ -1152,7 +1152,8 @@
 
         .social-links {
             display: flex;
-            gap: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .social-links a {
@@ -1714,4 +1715,412 @@
             .cursor-ring.cursor-hidden {
                 opacity: 0 !important;
             }
+        }
+
+        /* HERO CTA GROUP & COPY EMAIL */
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.9rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: var(--radius-large);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .hero-cta-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-cta-group {
+                justify-content: center;
+            }
+        }
+
+        /* TECHNICAL SKILLS MATRIX */
+        .skills-matrix {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .skills-matrix-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .skills-matrix-header h3 {
+            font-size: 1.75rem;
+            margin-top: 0.35rem;
+            color: var(--text-primary);
+        }
+
+        .skills-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-medium);
+            padding: 1.4rem;
+        }
+
+        .skill-group h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-pill {
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        [data-theme="light"] .skill-pill {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* PORTFOLIO SEARCH & CASE STUDY BUTTONS */
+        .portfolio-toolbar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .portfolio-toolbar .filter-controls {
+            margin-bottom: 0;
+        }
+
+        .project-search-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .project-search-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .project-search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.6rem;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .project-search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12);
+        }
+
+        .project-empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem 1rem;
+            font-size: 1rem;
+        }
+
+        .project-footer-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-case-study {
+            background: rgba(0, 204, 255, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-case-study:hover {
+            background: var(--secondary);
+            color: #000;
+        }
+
+        .tag-award {
+            background: rgba(0, 255, 136, 0.14) !important;
+            color: var(--primary) !important;
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            font-weight: 700;
+        }
+
+        /* CITATION & AWARDS */
+        .pub-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-cite {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-cite:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .awards-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .awards-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .awards-header h3 {
+            font-size: 1.75rem;
+            margin-top: 0.35rem;
+            color: var(--text-primary);
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .award-card {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-medium);
+            padding: 1.25rem;
+            transition: transform var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .award-card.highlight {
+            border-color: rgba(0, 255, 136, 0.35);
+        }
+
+        .award-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .award-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: rgba(0, 255, 136, 0.12);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .award-date {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.2rem;
+        }
+
+        .award-card h4 {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .award-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* FOOTER INLINE COPY BUTTON */
+        .btn-copy-inline {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--primary);
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-copy-inline:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .address-box p {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* CASE STUDY MODAL */
+        .case-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .case-modal.open {
+            display: flex;
+        }
+
+        .case-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            max-height: 88dvh;
+            overflow-y: auto;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 2rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .case-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .case-modal-close:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .case-modal-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-modal-card h3 {
+            font-size: 1.65rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-right: 2.5rem;
+        }
+
+        .case-modal-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .case-modal-body h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .case-modal-body p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.65;
+        }
+
+        .case-modal-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            align-items: center;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
         }

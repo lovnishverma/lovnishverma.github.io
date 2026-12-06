@@ -110,7 +110,7 @@
 }
 </script>
 
-    <link rel="stylesheet" href="assets/css/style.css?v=20261206b">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261206c">
 
 </head>
 
@@ -169,7 +169,12 @@
                             I am a System Engineer at IIT Ropar and AI/ML &amp; Full-Stack Engineer (Ex-Project Engineer, NIELIT Ropar).
                             I build reliable software systems, applied GenAI/vision pipelines, and full-stack platforms from edge to cloud.
                         </p>
-                        <button onclick="scrollToFooter()" class="hero-cta">Let's Discuss Your Project</button>
+                        <div class="hero-cta-group">
+                            <button onclick="scrollToFooter()" class="hero-cta">Let's Discuss Your Project</button>
+                            <button onclick="copyEmail()" class="hero-cta-secondary" aria-label="Copy email address">
+                                <i class="fas fa-copy"></i> Copy Email
+                            </button>
+                        </div>
 
                         <div class="hero-stats">
                             <div>
@@ -179,6 +184,10 @@
                             <div>
                                 <div class="stat-number">200+</div>
                                 <div class="stat-label">Repositories</div>
+                            </div>
+                            <div>
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">GitHub Stars</div>
                             </div>
                             <div>
                                 <div class="stat-number">6</div>
@@ -304,6 +313,70 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- TECHNICAL SKILLS MATRIX -->
+                <div class="skills-matrix" id="skills">
+                    <div class="skills-matrix-header">
+                        <span class="section-subtitle">Core Stack</span>
+                        <h3>Technical Skills</h3>
+                    </div>
+                    <div class="skills-groups">
+                        <div class="skill-group">
+                            <h4><i class="fas fa-code"></i> Languages</h4>
+                            <div class="skill-pills">
+                                <span class="skill-pill">Python</span>
+                                <span class="skill-pill">PHP 8</span>
+                                <span class="skill-pill">JavaScript</span>
+                                <span class="skill-pill">TypeScript</span>
+                                <span class="skill-pill">C++</span>
+                                <span class="skill-pill">Java</span>
+                                <span class="skill-pill">SQL</span>
+                                <span class="skill-pill">Solidity</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <h4><i class="fas fa-robot"></i> AI / ML &amp; GenAI</h4>
+                            <div class="skill-pills">
+                                <span class="skill-pill">PyTorch</span>
+                                <span class="skill-pill">TensorFlow</span>
+                                <span class="skill-pill">YOLOv8</span>
+                                <span class="skill-pill">OpenCV</span>
+                                <span class="skill-pill">HuggingFace</span>
+                                <span class="skill-pill">LoRA / QLoRA</span>
+                                <span class="skill-pill">LangChain</span>
+                                <span class="skill-pill">RAG &amp; FAISS</span>
+                                <span class="skill-pill">VLMs</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <h4><i class="fas fa-layer-group"></i> Web &amp; Mobile</h4>
+                            <div class="skill-pills">
+                                <span class="skill-pill">Flask</span>
+                                <span class="skill-pill">Django</span>
+                                <span class="skill-pill">FastAPI</span>
+                                <span class="skill-pill">React</span>
+                                <span class="skill-pill">Next.js</span>
+                                <span class="skill-pill">Streamlit / Gradio</span>
+                                <span class="skill-pill">WooCommerce</span>
+                                <span class="skill-pill">Android</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <h4><i class="fas fa-cloud"></i> Data, Cloud &amp; Edge</h4>
+                            <div class="skill-pills">
+                                <span class="skill-pill">MySQL / PostgreSQL</span>
+                                <span class="skill-pill">MongoDB</span>
+                                <span class="skill-pill">Redis</span>
+                                <span class="skill-pill">ChromaDB</span>
+                                <span class="skill-pill">Docker</span>
+                                <span class="skill-pill">GitHub Actions</span>
+                                <span class="skill-pill">AWS / GCP</span>
+                                <span class="skill-pill">NVIDIA Jetson</span>
+                                <span class="skill-pill">ESP8266 / IoT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -412,12 +485,23 @@
                     <span class="section-subtitle">Portfolio</span>
                     <h2 class="section-title">Featured Works</h2>
                 </div>
-                <div class="filter-controls">
-                    <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
-                    <button class="filter-btn" onclick="filterProjects('ai', this)">AI/ML</button>
-                    <button class="filter-btn" onclick="filterProjects('web', this)">Web Dev</button>
-                    <button class="filter-btn" onclick="filterProjects('data', this)">Data Science</button>
+                <div class="portfolio-toolbar">
+                    <div class="filter-controls">
+                        <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+                        <button class="filter-btn" onclick="filterProjects('ai', this)">AI/ML</button>
+                        <button class="filter-btn" onclick="filterProjects('web', this)">Web Dev</button>
+                        <button class="filter-btn" onclick="filterProjects('data', this)">Data Science</button>
+                    </div>
+                    <div class="project-search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="search" id="projectSearch" class="project-search-input"
+                            placeholder="Search 40 projects (e.g. RAG, Jetson, Django, Docker)..."
+                            aria-label="Search projects" oninput="handleProjectSearch(this.value)">
+                    </div>
                 </div>
+                <p id="projectEmptyState" class="project-empty-state" style="display:none;">
+                    No matching projects found. Try another keyword or switch back to All Projects.
+                </p>
                 <div class="projects-grid">
 
                     <!-- 1. Mission RAFTAAR -->
@@ -437,8 +521,11 @@
                                 Built at NIELIT Ropar for Dept. of School Education, Govt. of Punjab: zero-dependency LMS, proctored assessments, DISC profiling, and live Tech Fair judging engine serving 425 schools across 23 districts (2L+ students).
                             </p>
                             <div class="project-footer">
-                                <a href="https://missionraftaar.org/" target="_blank"
-                                    rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Live Portal</a>
+                                <div class="project-footer-links">
+                                    <a href="https://missionraftaar.org/" target="_blank"
+                                        rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Live Portal</a>
+                                    <button type="button" class="btn-case-study" onclick="openCaseStudy('raftaar')">Case Study</button>
+                                </div>
                                 <a href="https://github.com/lovnishverma/mission-raftaar-portal-showcase" target="_blank"
                                     rel="noopener noreferrer" class="btn-code"><i class="fab fa-github"></i> Code</a>
                             </div>
@@ -462,7 +549,10 @@
                                 Priority-weighted, reference-anchored scene-change gating for redundancy-aware assistive vision-language models, cutting unnecessary inference to save energy. Provisionally accepted for oral presentation at NICEDT-2027.
                             </p>
                             <div class="project-footer">
-                                <a href="#publications" style="color:var(--primary); font-weight:600;">Read Abstract</a>
+                                <div class="project-footer-links">
+                                    <a href="#publications" style="color:var(--primary); font-weight:600;">Read Abstract</a>
+                                    <button type="button" class="btn-case-study" onclick="openCaseStudy('sightline')">Case Study</button>
+                                </div>
                                 <a href="https://github.com/lovnishverma/sightline" target="_blank"
                                     rel="noopener noreferrer" class="btn-code"><i class="fab fa-github"></i> Code</a>
                             </div>
@@ -486,8 +576,11 @@
                                 Production Android &amp; Web gate-pass platform published on Google Play with Firestore Security Rules state machine, HMAC-SHA256 QR verification pipeline, and automated Cloud Functions v2 escalation engine.
                             </p>
                             <div class="project-footer">
-                                <a href="https://amd-gatepass.web.app/" target="_blank"
-                                    rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Live App</a>
+                                <div class="project-footer-links">
+                                    <a href="https://amd-gatepass.web.app/" target="_blank"
+                                        rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Live App</a>
+                                    <button type="button" class="btn-case-study" onclick="openCaseStudy('amd')">Case Study</button>
+                                </div>
                                 <a href="https://github.com/lovnishverma/AMD-GatePass-Android" target="_blank"
                                     rel="noopener noreferrer" class="btn-code"><i class="fab fa-github"></i> Code</a>
                             </div>
@@ -511,8 +604,11 @@
                                 Engineered a domain-adapted Small Language Model (SLM) for NIELIT Ropar via supervised fine-tuning, eliminating generic LLM hallucination on institutional programs, fees, and campus facilities.
                             </p>
                             <div class="project-footer">
-                                <a href="https://lovnishverma-nielit-assistant.hf.space/" target="_blank"
-                                    rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Live Demo</a>
+                                <div class="project-footer-links">
+                                    <a href="https://lovnishverma-nielit-assistant.hf.space/" target="_blank"
+                                        rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Live Demo</a>
+                                    <button type="button" class="btn-case-study" onclick="openCaseStudy('slm')">Case Study</button>
+                                </div>
                                 <a href="https://github.com/lovnishverma/NIELIT-Assistant" target="_blank"
                                     rel="noopener noreferrer" class="btn-code"><i class="fab fa-github"></i> Code</a>
                             </div>
@@ -979,6 +1075,7 @@
                         <div class="project-body">
                             <h3 class="project-title">SmartLane AI</h3>
                             <div class="project-tags">
+                                <span class="tag tag-award">Paranox 2.0 · 2nd Runner-Up (1,552 teams)</span>
                                 <span class="tag">YOLOv8</span>
                                 <span class="tag">Streamlit</span>
                                 <span class="tag">OpenCV</span>
@@ -1467,7 +1564,10 @@
                         <h3 class="pub-title">SightLine: Reference-Anchored Scene-Change Gating for Energy-Aware Assistive Vision-Language Models</h3>
                         <div class="pub-links">
                             <span style="color:var(--text-muted);">Assistive VLMs · Edge Energy</span>
-                            <a href="https://github.com/lovnishverma/sightline" target="_blank" rel="noopener noreferrer">Code <i class="fab fa-github"></i></a>
+                            <div class="pub-actions">
+                                <button type="button" class="btn-cite" onclick="copyCitation('sightline')">Cite</button>
+                                <a href="https://github.com/lovnishverma/sightline" target="_blank" rel="noopener noreferrer">Code <i class="fab fa-github"></i></a>
+                            </div>
                         </div>
                     </article>
 
@@ -1479,7 +1579,10 @@
                         <h3 class="pub-title">Design and Evaluation of a DID-Based Accountability Framework for Resource-Constrained IoT Devices</h3>
                         <div class="pub-links">
                             <span style="color:var(--text-muted);">Decentralized IDs · IoT Security</span>
-                            <span style="color:var(--text-muted);">In Press</span>
+                            <div class="pub-actions">
+                                <button type="button" class="btn-cite" onclick="copyCitation('did_iot')">Cite</button>
+                                <span style="color:var(--text-muted);">In Press</span>
+                            </div>
                         </div>
                     </article>
 
@@ -1491,7 +1594,10 @@
                         <h3 class="pub-title">Explainable AI for Web and Text Mining</h3>
                         <div class="pub-links">
                             <span style="color:var(--text-muted);">XAI · NLP &amp; Text Mining</span>
-                            <a href="https://journal.nielit.edu.in/index.php/01/article/view/135" target="_blank" rel="noopener noreferrer">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                            <div class="pub-actions">
+                                <button type="button" class="btn-cite" onclick="copyCitation('xai')">Cite</button>
+                                <a href="https://journal.nielit.edu.in/index.php/01/article/view/135" target="_blank" rel="noopener noreferrer">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                            </div>
                         </div>
                     </article>
 
@@ -1503,7 +1609,10 @@
                         <h3 class="pub-title">Pioneering Advances in AI, Machine Learning, and Big Data Analytics</h3>
                         <div class="pub-links">
                             <span style="color:var(--text-muted);">AI/ML · Big Data</span>
-                            <a href="https://link.springer.com/chapter/10.1007/978-981-96-9935-3_32" target="_blank" rel="noopener noreferrer">Springer Link <i class="fas fa-external-link-alt"></i></a>
+                            <div class="pub-actions">
+                                <button type="button" class="btn-cite" onclick="copyCitation('bigdata')">Cite</button>
+                                <a href="https://link.springer.com/chapter/10.1007/978-981-96-9935-3_32" target="_blank" rel="noopener noreferrer">Springer Link <i class="fas fa-external-link-alt"></i></a>
+                            </div>
                         </div>
                     </article>
 
@@ -1515,7 +1624,10 @@
                         <h3 class="pub-title">Blockchain-Based Certificate Verification System: A Decentralized Approach</h3>
                         <div class="pub-links">
                             <span style="color:var(--text-muted);">Ethereum · Smart Contracts</span>
-                            <a href="https://link.springer.com/chapter/10.1007/978-981-97-3601-0_36" target="_blank" rel="noopener noreferrer">Springer Link <i class="fas fa-external-link-alt"></i></a>
+                            <div class="pub-actions">
+                                <button type="button" class="btn-cite" onclick="copyCitation('blockchain')">Cite</button>
+                                <a href="https://link.springer.com/chapter/10.1007/978-981-97-3601-0_36" target="_blank" rel="noopener noreferrer">Springer Link <i class="fas fa-external-link-alt"></i></a>
+                            </div>
                         </div>
                     </article>
 
@@ -1527,9 +1639,70 @@
                         <h3 class="pub-title">IoT-Based Remote Control and Monitoring of Electrical Appliances</h3>
                         <div class="pub-links">
                             <span style="color:var(--text-muted);">ESP8266 · Smart Systems</span>
-                            <a href="https://journal.nielit.edu.in/index.php/01/article/view/107" target="_blank" rel="noopener noreferrer">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                            <div class="pub-actions">
+                                <button type="button" class="btn-cite" onclick="copyCitation('iot')">Cite</button>
+                                <a href="https://journal.nielit.edu.in/index.php/01/article/view/107" target="_blank" rel="noopener noreferrer">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                            </div>
                         </div>
                     </article>
+                </div>
+
+                <!-- HONORS, EVALUATOR ROLES & CERTIFICATIONS -->
+                <div class="awards-section" id="awards">
+                    <div class="awards-header">
+                        <span class="section-subtitle">Recognition &amp; Credentials</span>
+                        <h3>Honors &amp; Certifications</h3>
+                    </div>
+                    <div class="awards-grid">
+                        <div class="award-card highlight">
+                            <div class="award-icon"><i class="fas fa-award"></i></div>
+                            <div>
+                                <span class="award-date">Dec 2025</span>
+                                <h4>Evaluator — Smart India Hackathon 2025</h4>
+                                <p>National Screening Round Evaluator appointed by Govt. of India &amp; AICTE.</p>
+                            </div>
+                        </div>
+                        <div class="award-card highlight">
+                            <div class="award-icon"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <span class="award-date">Nov 2025</span>
+                                <h4>2nd Runner-Up — Paranox 2.0 National Hackathon</h4>
+                                <p>Ranked top 3 out of 1,552 competing projects nationwide with SmartLane AI.</p>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-microchip"></i></div>
+                            <div>
+                                <span class="award-date">Nov 2025</span>
+                                <h4>NVIDIA — AI on Jetson Nano Competency</h4>
+                                <p>Verified edge-AI deployment and GPU inference competency certification.</p>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <span class="award-date">Feb 2026</span>
+                                <h4>MIT Affiliates (CITI) — Human Research</h4>
+                                <p>Certified in ethical human-subject research methodologies and compliance.</p>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fab fa-python"></i></div>
+                            <div>
+                                <span class="award-date">Jan – Feb 2026</span>
+                                <h4>Python Developer (~300h) &amp; Cisco Essentials</h4>
+                                <p>freeCodeCamp Python Developer Certification &amp; Cisco / OpenEDG Python Institute.</p>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-certificate"></i></div>
+                            <div>
+                                <span class="award-date">HP LIFE · Microsoft &amp; DSCI</span>
+                                <h4>Critical Thinking in the AI Era &amp; CyberShikshaa</h4>
+                                <p>Applied AI reasoning (HP Foundation) and cybersecurity fundamentals (Microsoft/DSCI).</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1689,20 +1862,33 @@
                 <h4>Contact Info</h4>
                 <div class="address-box">
                     <p><i class="fas fa-map-marker-alt"></i> Ropar / Chandigarh, India</p>
-                    <p><i class="fas fa-envelope"></i> princelv84@gmail.com</p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        <span>princelv84@gmail.com</span>
+                        <button type="button" class="btn-copy-inline" onclick="copyEmail()" aria-label="Copy email address" title="Copy email">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </p>
                     <p><i class="fas fa-phone"></i> +91 8894869371</p>
                 </div>
 
                 <h4 style="margin-top:2rem;">Connect</h4>
                 <div class="social-links">
-                    <a href="https://www.linkedin.com/in/lovnishverma/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                    <a href="https://www.linkedin.com/in/lovnishverma/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i
                             class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/LovnishVerma" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+                    <a href="https://github.com/LovnishVerma" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i
                             class="fab fa-github"></i></a>
-                    <a href="https://www.x.com/lovnishofficial/" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i
+                    <a href="https://huggingface.co/lovnishverma" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.5 7.5a1.5 1.5 0 1 1-1.5 1.5 1.5 1.5 0 0 1 1.5-1.5zm7 0a1.5 1.5 0 1 1-1.5 1.5 1.5 1.5 0 0 1 1.5-1.5zm1.2 6.1a5.4 5.4 0 0 1-9.4 0 .75.75 0 0 1 1.3-.75 3.9 3.9 0 0 0 6.8 0 .75.75 0 0 1 1.3.75z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.kaggle.com/princelv84" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle"><i
+                            class="fab fa-kaggle"></i></a>
+                    <a href="https://scholar.google.com/citations?user=shVaSG4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i
+                            class="fas fa-graduation-cap"></i></a>
+                    <a href="https://www.x.com/lovnishofficial/" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" title="Twitter / X"><i
                             class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/lovnishofficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
-                            class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
@@ -1742,6 +1928,36 @@
     <button id="backToTop" onclick="scrollToTop()" aria-label="Back to Top" title="Back to Top">
         <i class="fas fa-arrow-up"></i>
     </button>
+
+    <!-- Case Study Modal -->
+    <div id="caseStudyModal" class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" aria-hidden="true" onclick="if (event.target === this) closeCaseStudy()">
+        <div class="case-modal-card">
+            <button type="button" class="case-modal-close" onclick="closeCaseStudy()" aria-label="Close case study">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="caseModalBadge" class="case-modal-badge"></span>
+            <h3 id="caseModalTitle"></h3>
+            <div class="case-modal-metrics" id="caseModalMetrics"></div>
+            <div class="case-modal-body">
+                <div>
+                    <h4>Problem</h4>
+                    <p id="caseModalProblem"></p>
+                </div>
+                <div>
+                    <h4>Architecture &amp; Engineering</h4>
+                    <p id="caseModalArch"></p>
+                </div>
+                <div>
+                    <h4>Impact</h4>
+                    <p id="caseModalImpact"></p>
+                </div>
+            </div>
+            <div class="case-modal-footer">
+                <a id="caseModalLive" href="#" target="_blank" rel="noopener noreferrer" class="btn-download">Open Live</a>
+                <a id="caseModalRepo" href="#" target="_blank" rel="noopener noreferrer" class="btn-code"><i class="fab fa-github"></i> View Code</a>
+            </div>
+        </div>
+    </div>
 
     <!-- Theme-Matched Cursor Halo -->
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -1947,14 +2163,17 @@
             });
         }
 
-        // 7. FILTER PROJECTS & SHOW MORE
+        // 7. FILTER PROJECTS, SEARCH & SHOW MORE
         const INITIAL_PROJECTS_COUNT = 8;
         let showAllProjects = false;
         let currentProjectCategory = 'all';
+        let currentProjectQuery = '';
 
         function applyProjectVisibility(immediate = false) {
             const projects = document.querySelectorAll('.project-card');
             const toggleBtn = document.getElementById('toggleProjectsBtn');
+            const emptyState = document.getElementById('projectEmptyState');
+            const isSearching = currentProjectQuery.length > 0;
             let matchedCount = 0;
 
             projects.forEach(p => {
@@ -1963,8 +2182,11 @@
                     p._hideTimer = null;
                 }
                 const matchesCategory = currentProjectCategory === 'all' || p.dataset.category === currentProjectCategory;
-                const shouldShow = matchesCategory && (currentProjectCategory !== 'all' || showAllProjects || matchedCount < INITIAL_PROJECTS_COUNT);
-                if (matchesCategory) matchedCount++;
+                const cardText = p.textContent.toLowerCase();
+                const matchesSearch = !isSearching || cardText.includes(currentProjectQuery);
+                const matches = matchesCategory && matchesSearch;
+                const shouldShow = matches && (isSearching || currentProjectCategory !== 'all' || showAllProjects || matchedCount < INITIAL_PROJECTS_COUNT);
+                if (matches) matchedCount++;
 
                 if (shouldShow) {
                     p.style.display = 'flex';
@@ -1985,8 +2207,12 @@
                 }
             });
 
+            if (emptyState) {
+                emptyState.style.display = matchedCount === 0 ? 'block' : 'none';
+            }
+
             if (toggleBtn) {
-                if (currentProjectCategory === 'all' && matchedCount > INITIAL_PROJECTS_COUNT) {
+                if (!isSearching && currentProjectCategory === 'all' && matchedCount > INITIAL_PROJECTS_COUNT) {
                     toggleBtn.style.display = 'inline-flex';
                     toggleBtn.textContent = showAllProjects ? 'Show Fewer Projects' : `Show All Projects (${matchedCount})`;
                 } else {
@@ -2016,11 +2242,148 @@
             applyProjectVisibility(false);
         }
 
+        function handleProjectSearch(val) {
+            currentProjectQuery = (val || '').trim().toLowerCase();
+            applyProjectVisibility(true);
+        }
+
         function jumpToProjectCategory(cat) {
+            const searchInput = document.getElementById('projectSearch');
+            if (searchInput && searchInput.value) {
+                searchInput.value = '';
+                currentProjectQuery = '';
+            }
             const targetBtn = document.querySelector(`.filter-btn[onclick^="filterProjects('${cat}'"]`);
             filterProjects(cat, targetBtn);
             document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+
+        // 7B. COPY EMAIL, CITATIONS & CASE STUDY MODAL
+        async function copyToClipboard(text, message) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(message);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast(message);
+            }
+        }
+
+        function copyEmail() {
+            copyToClipboard('princelv84@gmail.com', 'Email copied: princelv84@gmail.com');
+            if (typeof gtag === 'function') {
+                gtag('event', 'copy_email', { 'event_category': 'engagement', 'event_label': 'princelv84@gmail.com' });
+            }
+        }
+
+        const CITATIONS = {
+            sightline: '@inproceedings{verma2027sightline,\n  title={SightLine: Reference-Anchored Scene-Change Gating for Energy-Aware Assistive Vision-Language Models},\n  author={Verma, Lovnish},\n  booktitle={NICEDT-2027 (Springer LNNS consideration)},\n  year={2027}\n}',
+            did_iot: '@inproceedings{verma2026did,\n  title={Design and Evaluation of a DID-Based Accountability Framework for Resource-Constrained IoT Devices},\n  author={Verma, Lovnish},\n  booktitle={Lecture Notes in Networks and Systems (Springer)},\n  year={2026}\n}',
+            xai: '@article{verma2025xai,\n  title={Explainable AI for Web and Text Mining},\n  author={Verma, Lovnish},\n  journal={International Journal of Digital Technologies (IJDT)},\n  year={2025},\n  url={https://journal.nielit.edu.in/index.php/01/article/view/135}\n}',
+            bigdata: '@incollection{verma2025pioneering,\n  title={Pioneering Advances in AI, Machine Learning, and Big Data Analytics},\n  author={Verma, Lovnish},\n  booktitle={Springer Book Chapter},\n  year={2025},\n  url={https://link.springer.com/chapter/10.1007/978-981-96-9935-3_32}\n}',
+            blockchain: '@inproceedings{verma2024blockchain,\n  title={Blockchain-Based Certificate Verification System: A Decentralized Approach},\n  author={Verma, Lovnish},\n  booktitle={Lecture Notes in Networks and Systems (Springer)},\n  year={2024},\n  url={https://link.springer.com/chapter/10.1007/978-981-97-3601-0_36}\n}',
+            iot: '@article{verma2024iot,\n  title={IoT-Based Remote Control and Monitoring of Electrical Appliances},\n  author={Verma, Lovnish},\n  journal={International Journal of Digital Technologies (IJDT)},\n  year={2024},\n  url={https://journal.nielit.edu.in/index.php/01/article/view/107}\n}'
+        };
+
+        function copyCitation(key) {
+            const bib = CITATIONS[key];
+            if (bib) copyToClipboard(bib, 'BibTeX citation copied!');
+        }
+
+        const CASE_STUDIES = {
+            raftaar: {
+                badge: 'Statewide EdTech & LMS · NIELIT Ropar',
+                title: 'Mission RAFTAAR',
+                metrics: ['425 Govt. Schools', '23 Districts', '2L+ Students', '81,800+ LOC'],
+                problem: 'Punjab needed a unified, low-bandwidth statewide LMS, proctored assessment engine, DISC career profiling, and live Tech Fair judging system capable of running reliably across hundreds of government schools.',
+                arch: 'Built a zero-dependency PHP 8 + MySQL (PDO) architecture with 6-tier Role-Based Access Control (RBAC), offline-capable PWA workflows, and an optimized judging/analytics pipeline without heavy framework overhead.',
+                impact: 'Deployed statewide for the Dept. of School Education, Govt. of Punjab—supporting 425 schools across all 23 districts and over 2 lakh students.',
+                live: 'https://missionraftaar.org/',
+                liveLabel: 'Live Portal',
+                repo: 'https://github.com/lovnishverma/mission-raftaar-portal-showcase'
+            },
+            sightline: {
+                badge: 'Research · NICEDT-2027 Oral',
+                title: 'SightLine — Assistive VLM Scene Gating',
+                metrics: ['NICEDT-2027 Oral', 'Energy-Aware VLMs', 'Reference-Anchored Gating'],
+                problem: 'Continuous Vision-Language Model inference on wearable/edge assistive devices drains battery rapidly and floods blind or low-vision users with redundant frame descriptions.',
+                arch: 'Designed priority-weighted, reference-anchored scene-change gating that compares incoming frames against anchored scene states and triggers heavyweight VLM reasoning only on meaningful transitions.',
+                impact: 'Cuts redundant VLM inference to preserve edge energy while maintaining timely spatial awareness; provisionally accepted for oral presentation at NICEDT-2027 (Springer LNNS consideration).',
+                live: '#publications',
+                liveLabel: 'View Publication',
+                repo: 'https://github.com/lovnishverma/sightline'
+            },
+            amd: {
+                badge: 'Production Android & Cloud · Google Play',
+                title: 'AMD GatePass',
+                metrics: ['Google Play Live', 'HMAC-SHA256 QR', 'Cloud Functions v2'],
+                problem: 'Institutional gate-pass and capacity workflows require tamper-proof verification, strict state transitions, and automated escalations across mobile and web operators.',
+                arch: 'Engineered with Clean Architecture on Android alongside a Web dashboard, backed by a Firestore Security Rules state machine, HMAC-SHA256 signed QR pipeline, and Cloud Functions v2 escalation triggers.',
+                impact: 'Shipped to production on Google Play (com.amd.gatepass) and Web with automated test suites and deterministic capacity/escalation handling.',
+                live: 'https://amd-gatepass.web.app/',
+                liveLabel: 'Live Web App',
+                repo: 'https://github.com/lovnishverma/AMD-GatePass-Android'
+            },
+            slm: {
+                badge: 'Fine-Tuned LLM · LoRA SFT',
+                title: 'NIELIT Ropar AI Assistant',
+                metrics: ['Meta Llama-3.2-1B', 'LoRA Fine-Tuned', 'CPU-Friendly Streaming'],
+                problem: 'Generic foundation LLMs hallucinate institutional facts such as fee structures, course eligibility, and campus facilities when deployed as student helpdesks.',
+                arch: 'Curated institutional datasets and performed Supervised Fine-Tuning (LoRA) on Meta Llama-3.2-1B, serving low-latency streaming responses through a lightweight Gradio interface.',
+                impact: 'Eliminates generic hallucinations on NIELIT Ropar queries while running efficiently even on CPU-only Hugging Face Spaces.',
+                live: 'https://lovnishverma-nielit-assistant.hf.space/',
+                liveLabel: 'Live Demo',
+                repo: 'https://github.com/lovnishverma/NIELIT-Assistant'
+            }
+        };
+
+        function openCaseStudy(id) {
+            const data = CASE_STUDIES[id];
+            const modal = document.getElementById('caseStudyModal');
+            if (!data || !modal) return;
+
+            document.getElementById('caseModalBadge').textContent = data.badge;
+            document.getElementById('caseModalTitle').textContent = data.title;
+            document.getElementById('caseModalProblem').textContent = data.problem;
+            document.getElementById('caseModalArch').textContent = data.arch;
+            document.getElementById('caseModalImpact').textContent = data.impact;
+            document.getElementById('caseModalMetrics').innerHTML = data.metrics.map(m => `<span class="tag">${m}</span>`).join('');
+
+            const liveBtn = document.getElementById('caseModalLive');
+            liveBtn.href = data.live;
+            liveBtn.textContent = data.liveLabel;
+            if (data.live.startsWith('#')) {
+                liveBtn.removeAttribute('target');
+                liveBtn.onclick = () => closeCaseStudy();
+            } else {
+                liveBtn.setAttribute('target', '_blank');
+                liveBtn.onclick = null;
+            }
+            document.getElementById('caseModalRepo').href = data.repo;
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseStudy() {
+            const modal = document.getElementById('caseStudyModal');
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCaseStudy();
+        });
 
         // 8. CONTACT FORM HANDLER (Using Formspree)
         function handleContact(e) {
