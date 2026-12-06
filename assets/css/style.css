@@ -421,7 +421,7 @@
             height: 180px;
             border-radius: 50%;
             z-index: 2;
-            background-image: url('../lovnish_verma.png');
+            background-image: url('../lovnish_verma.webp');
             background-size: cover;
             background-position: center;
             border: 4px solid var(--primary);
@@ -439,6 +439,7 @@
             border: 1px dashed rgba(255, 255, 255, 0.1);
             transform: translate(-50%, -50%);
             animation: rotate 30s linear infinite;
+            will-change: transform;
         }
 
         .tech-icon {
@@ -448,8 +449,7 @@
             width: 60px;
             height: 60px;
             padding: 10px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(5px);
+            background: var(--surface-transparent);
             border-radius: 12px;
             border: 1px solid var(--border-color);
             transform: translate(-50%, -50%) rotate(calc(var(--i) * (360deg / 15))) translateY(-220px) rotate(calc(var(--i) * (-360deg / 15)));
@@ -1631,4 +1631,27 @@
         .pub-links a {
             color: var(--primary);
             font-weight: 600;
+        }
+
+        /* PERFORMANCE: SKIP OFFSCREEN RENDERING & RESPECT REDUCED MOTION */
+        #experience,
+        #portfolio,
+        #publications,
+        #blog,
+        #github-activity,
+        #testimonials,
+        #footer {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 600px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
