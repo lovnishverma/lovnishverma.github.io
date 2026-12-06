@@ -1741,6 +1741,10 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
+    <!-- Theme-Matched Custom Cursor -->
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
     <!-- JAVASCRIPT LOGIC & ANALYTICS -->
     <script>
         // CONFIGURATION
@@ -1763,6 +1767,7 @@
             startTestimonialSlider();
             initMobileMenu();
             initAnalyticsListeners();
+            initCustomCursor();
         });
 
         // 1. LOADER
@@ -2216,6 +2221,87 @@
                 currentSlide = (currentSlide + 1) % 2;
                 setSlide(currentSlide);
             }, 6000);
+        }
+
+        // 12. THEME-MATCHED CUSTOM CURSOR (Desktop fine pointer only, zero idle RAF)
+        function initCustomCursor() {
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (!finePointer.matches || reducedMotion.matches) return;
+
+            const dot = document.getElementById('cursorDot');
+            const ring = document.getElementById('cursorRing');
+            if (!dot || !ring) return;
+
+            let mouseX = -100;
+            let mouseY = -100;
+            let ringX = -100;
+            let ringY = -100;
+            let rafId = null;
+            let initialized = false;
+
+            const interactiveSelector = 'a, button, .service-card, .project-card, .publication-card, .blog-card, .filter-btn, .dot, .tech-icon';
+            const nativeCursorSelector = 'input, textarea, select, iframe, .youtube-subscribe';
+
+            const renderRing = () => {
+                ringX += (mouseX - ringX) * 0.22;
+                ringY += (mouseY - ringY) * 0.22;
+                ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+                if (Math.abs(mouseX - ringX) > 0.2 || Math.abs(mouseY - ringY) > 0.2) {
+                    rafId = requestAnimationFrame(renderRing);
+                } else {
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+                    rafId = null;
+                }
+            };
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+                if (!initialized) {
+                    initialized = true;
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+                    document.documentElement.classList.add('custom-cursor-active');
+                    dot.classList.add('cursor-visible');
+                    ring.classList.add('cursor-visible');
+                }
+
+                const useNative = e.target && e.target.closest(nativeCursorSelector);
+                dot.classList.toggle('cursor-hidden', Boolean(useNative));
+                ring.classList.toggle('cursor-hidden', Boolean(useNative));
+
+                const isHover = !useNative && e.target && Boolean(e.target.closest(interactiveSelector));
+                dot.classList.toggle('is-hovering', isHover);
+                ring.classList.toggle('is-hovering', isHover);
+
+                if (!rafId) rafId = requestAnimationFrame(renderRing);
+            }, { passive: true });
+
+            document.addEventListener('mousedown', () => ring.classList.add('is-pressed'), { passive: true });
+            document.addEventListener('mouseup', () => ring.classList.remove('is-pressed'), { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                dot.classList.remove('cursor-visible');
+                ring.classList.remove('cursor-visible');
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            });
+
+            document.addEventListener('mouseenter', () => {
+                if (initialized) {
+                    dot.classList.add('cursor-visible');
+                    ring.classList.add('cursor-visible');
+                }
+            });
         }
     </script>
 
