@@ -1068,12 +1068,20 @@
             content: '';
             position: absolute;
             inset: 0 0 110px 0;
-            background: url('../footer-bg.webp') right 20% / cover no-repeat;
+            background-position: right 20%;
+            background-size: cover;
+            background-repeat: no-repeat;
             opacity: 0.34;
             -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
             pointer-events: none;
             z-index: 0;
+        }
+
+        @media (min-width: 769px) {
+            #footer::before {
+                background-image: url('../footer-bg.webp');
+            }
         }
 
         [data-theme="light"] #footer::before {
@@ -1482,17 +1490,18 @@
             }
 
             #footer::before {
-                top: auto;
-                bottom: 190px;
-                height: 360px;
-                background-position: 86% center;
-                opacity: 0.24;
-                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 76%, transparent 100%);
-                mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 76%, transparent 100%);
+                top: 0;
+                bottom: 185px;
+                background-image: url('../footer-bg-mobile.webp');
+                background-position: center bottom;
+                background-size: cover;
+                opacity: 0.32;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
             }
 
             [data-theme="light"] #footer::before {
-                opacity: 0.08;
+                opacity: 0.09;
             }
 
             .testimonial-content {
