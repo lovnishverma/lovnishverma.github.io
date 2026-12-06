@@ -1057,9 +1057,31 @@
 
         /* FOOTER */
         #footer {
+            position: relative;
+            overflow: hidden;
             background: var(--surface);
             padding: 5rem 0 2rem;
             border-top: 1px solid var(--border-color);
+        }
+
+        #footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('../footer-bg.webp') center / cover no-repeat;
+            opacity: 0.42;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        [data-theme="light"] #footer::before {
+            filter: invert(1);
+            opacity: 0.08;
+        }
+
+        #footer > * {
+            position: relative;
+            z-index: 1;
         }
 
         .footer-grid {
@@ -1099,6 +1121,10 @@
             border-radius: var(--radius-small);
             color: var(--text-primary);
             transition: border-color 0.3s;
+        }
+
+        [data-theme="light"] .form-input {
+            background: rgba(255, 255, 255, 0.85);
         }
 
         .form-input:focus {
@@ -1165,6 +1191,10 @@
             justify-content: center;
             align-items: center;
             transition: all 0.3s;
+        }
+
+        [data-theme="light"] .social-links a {
+            background: rgba(0, 0, 0, 0.06);
         }
 
         .social-links a:hover {
