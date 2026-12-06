@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://api.rss2json.com">
-    <link rel="canonical" href="https://lovnishverma.in/" />
+    <link rel="canonical" href="https://www.lovnishverma.in/" />
 
     <!-- SEO Meta Tags -->
     <title>Lovnish Verma - System Engineer @ IIT Ropar | AI/ML &amp; Full-Stack Engineer | lovnishverma.in</title>
@@ -20,21 +20,27 @@
     <meta name="author" content="Lovnish Verma" />
 
     <!-- Open Graph & Twitter Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.lovnishverma.in/" />
     <meta property="og:title" content="Lovnish Verma - System Engineer @ IIT Ropar | AI/ML &amp; Full-Stack Engineer | lovnishverma.in" />
     <meta property="og:description"
         content="System Engineer at IIT Ropar and AI/ML &amp; Full-Stack Engineer (Ex-NIELIT Ropar) with 6 peer-reviewed research papers and statewide production systems." />
-    <meta property="og:image" content="https://lovnishverma.in/og-image.jpg" />
+    <meta property="og:image" content="https://www.lovnishverma.in/og-image.jpg?v=2" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
 
-    <meta name="twitter:image" content="https://lovnishverma.in/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lovnish Verma - System Engineer @ IIT Ropar | AI/ML &amp; Full-Stack Engineer" />
+    <meta name="twitter:description"
+        content="System Engineer at IIT Ropar and AI/ML &amp; Full-Stack Engineer (Ex-NIELIT Ropar) with 6 peer-reviewed research papers and statewide production systems." />
+    <meta name="twitter:image" content="https://www.lovnishverma.in/og-image.jpg?v=2" />
 
     <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="48x48" href="https://lovnishverma.in/favicon-48.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://lovnishverma.in/android-chrome-192x192.png">
-    <link rel="apple-touch-icon" href="https://lovnishverma.in/apple-touch-icon.png">
-    <link rel="shortcut icon" href="https://lovnishverma.in/favicon.ico">
+    <link rel="icon" type="image/png" sizes="48x48" href="https://www.lovnishverma.in/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://www.lovnishverma.in/android-chrome-192x192.png">
+    <link rel="apple-touch-icon" href="https://www.lovnishverma.in/apple-touch-icon.png">
+    <link rel="shortcut icon" href="https://www.lovnishverma.in/favicon.ico">
 
     <!-- External Libraries -->
     <script>
@@ -187,9 +193,9 @@
                                 <div class="tech-icon" style="--i:1"><img src="assets/SVGIcons/python.svg" alt="Python"
                                         onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'">
                                 </div>
-                                <div class="tech-icon" style="--i:2"><img src="assets/SVGIcons/tensorflow.svg"
-                                        alt="TensorFlow"
-                                        onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg'">
+                                <div class="tech-icon" style="--i:2"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+                                        alt="TensorFlow">
                                 </div>
                                 <div class="tech-icon" style="--i:3"><img src="assets/SVGIcons/javascript.svg" alt="JS"
                                         onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'">
@@ -216,10 +222,11 @@
                                 <div class="tech-icon" style="--i:10"><img src="assets/SVGIcons/github.jpg" alt="GitHub"
                                         onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg'">
                                 </div>
-                                <div class="tech-icon" style="--i:11"><img src="assets/SVGIcons/mongo.svg" alt="MongoDB"
-                                        onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original-wordmark.svg'">
+                                <div class="tech-icon" style="--i:11"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                                        alt="MongoDB">
                                 </div>
-                                <div class="tech-icon" style="--i:12"><img src="assets/SVGIcons/mysql.svg" alt="MySQL"
+                                <div class="tech-icon" style="--i:12"><img src="assets/SVGIcons/MySQL-Dark.svg" alt="MySQL"
                                         onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg'">
                                 </div>
                                 <div class="tech-icon" style="--i:13"><img src="assets/SVGIcons/adobe-photoshop.svg"
@@ -230,13 +237,18 @@
                                         alt="Ai"
                                         onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg'">
                                 </div>
-                                <div class="tech-icon" style="--i:15"><img src="assets/SVGIcons/firebase.svg"
+                                <div class="tech-icon" style="--i:15"><img src="assets/SVGIcons/Firebase-Dark.svg"
                                         alt="Firebase"
                                         onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg'">
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
                 </div>
             </div>
         </section>
@@ -294,6 +306,11 @@
                             to drive decision-making and optimize operations.
                         </p>
                     </div>
+                </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
                 </div>
             </div>
         </section>
@@ -393,6 +410,11 @@
                         </div>
                     </div>
                 </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -414,7 +436,7 @@
                     <!-- Flagship: Mission RAFTAAR -->
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/mission-raftaar.svg" alt="Mission RAFTAAR" class="project-img">
+                            <img src="assets/projectsimg/mission-raftaar.svg" alt="Mission RAFTAAR" class="project-img" loading="lazy">
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Mission RAFTAAR — Statewide EdTech &amp; LMS</h3>
@@ -439,7 +461,7 @@
                     <!-- Flagship: SightLine -->
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/sightline.svg" alt="SightLine Assistive VLM" class="project-img">
+                            <img src="assets/projectsimg/sightline.svg" alt="SightLine Assistive VLM" class="project-img" loading="lazy">
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">SightLine — Assistive VLM Scene Gating</h3>
@@ -463,7 +485,7 @@
                     <!-- Flagship: G.K. Almirah -->
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/gkalmirah.svg" alt="G.K. Almirah" class="project-img">
+                            <img src="assets/projectsimg/gkalmirah.svg" alt="G.K. Almirah" class="project-img" loading="lazy">
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">G.K. Almirah — E-Commerce &amp; WebRTC AR</h3>
@@ -488,7 +510,7 @@
                     <!-- FutureSkills PRIME Nomination Portal -->
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/futureskills.svg" alt="FutureSkills PRIME Nomination Portal" class="project-img">
+                            <img src="assets/projectsimg/futureskills.svg" alt="FutureSkills PRIME Nomination Portal" class="project-img" loading="lazy">
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">FutureSkills PRIME Nomination Portal</h3>
@@ -513,7 +535,7 @@
                     <!-- TalentIQ / ResumeDataExtractor -->
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/talentiq.svg" alt="TalentIQ ATS Resume Scorer" class="project-img">
+                            <img src="assets/projectsimg/talentiq.svg" alt="TalentIQ ATS Resume Scorer" class="project-img" loading="lazy">
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">TalentIQ — ATS Resume Scorer</h3>
@@ -538,7 +560,7 @@
                     <!-- Jetson Face Recognition Attendance -->
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/jetson-attendance.svg" alt="Jetson Face Recognition Attendance" class="project-img">
+                            <img src="assets/projectsimg/jetson-attendance.svg" alt="Jetson Face Recognition Attendance" class="project-img" loading="lazy">
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Jetson Face Recognition Attendance</h3>
@@ -563,7 +585,7 @@
                 <!-- Project 0.0 -->
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
-                            <img src="https://github.com/user-attachments/assets/ecfaf6ba-1705-444c-8aa5-a4a78c3a8607" alt="NIELIT Ropar AI Assistant" class="project-img"
+                            <img src="https://github.com/user-attachments/assets/ecfaf6ba-1705-444c-8aa5-a4a78c3a8607" alt="NIELIT Ropar AI Assistant" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=NIELIT+StudentHub'">
                         </div>
                         <div class="project-body">
@@ -591,7 +613,7 @@
                     <!-- Project 0 -->
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
-                            <img src="https://github.com/user-attachments/assets/0a749281-7460-48b2-bbed-dca9eb8487d6" alt="NIELIT Ropar AI Assistant" class="project-img"
+                            <img src="https://github.com/user-attachments/assets/0a749281-7460-48b2-bbed-dca9eb8487d6" alt="NIELIT Ropar AI Assistant" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=NIELIT+Ropar+AI+Assistant'">
                         </div>
                         <div class="project-body">
@@ -616,7 +638,7 @@
                     <!-- Project 1 -->
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/braintumor.png" alt="Brain Tumor AI" class="project-img"
+                            <img src="assets/projectsimg/braintumor.png" alt="Brain Tumor AI" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Brain+Tumor+AI'">
                         </div>
                         <div class="project-body">
@@ -642,7 +664,7 @@
                     <!-- Project 2 -->
                     <div class="project-card" data-category="data">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/diabetes.png" alt="Diabetes Prediction" class="project-img"
+                            <img src="assets/projectsimg/diabetes.png" alt="Diabetes Prediction" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Diabetes+AI'">
                         </div>
                         <div class="project-body">
@@ -668,7 +690,7 @@
                     <!-- Project 3 -->
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/location.png" alt="Location Tracker" class="project-img"
+                            <img src="assets/projectsimg/location.png" alt="Location Tracker" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Geo+Tracker'">
                         </div>
                         <div class="project-body">
@@ -695,7 +717,7 @@
                     <!-- Project 4 (Books) -->
                     <div class="project-card" data-category="data">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/books.png" alt="Book Recommender" class="project-img"
+                            <img src="assets/projectsimg/books.png" alt="Book Recommender" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Book+Recommender'">
                         </div>
                         <div class="project-body">
@@ -722,7 +744,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://img.youtube.com/vi/Skr2YWeDOFk/maxresdefault.jpg"
-                                alt="Hostel Gatepass Management System" class="project-img"
+                                alt="Hostel Gatepass Management System" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Hostel+Gatepass'">
                         </div>
                         <div class="project-body">
@@ -749,7 +771,7 @@
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/a8d377c9-fcb4-4ca7-9fcd-34828ae8aff8"
-                                alt="AI Mask Compliance Monitor" class="project-img"
+                                alt="AI Mask Compliance Monitor" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=AI+MASK+Compliance+Monitor'">
                         </div>
                         <div class="project-body">
@@ -776,7 +798,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/b0c08d12-348a-49cd-b78a-28fb71b852fd"
-                                alt="Karsog.com - Tourism & Business Directory" class="project-img"
+                                alt="Karsog.com - Tourism & Business Directory" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=KARSOG.COM'">
                         </div>
                         <div class="project-body">
@@ -803,7 +825,7 @@
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/2b312f81-83bd-4284-b5f6-a4c09f570679"
-                                alt="SmartLane AI" class="project-img"
+                                alt="SmartLane AI" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=SmartLane+AI'">
                         </div>
                         <div class="project-body">
@@ -830,7 +852,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/741020de-9183-4592-8872-6e7462765073"
-                                alt="Live DHT11 Sensor Data" class="project-img"
+                                alt="Live DHT11 Sensor Data" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Live+DHT11+Sensor+Data+Dashboard'">
                         </div>
                         <div class="project-body">
@@ -858,7 +880,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/35f09aa9-fd4a-482a-9d75-bebdb19d9e74"
-                                alt="SecureCert" class="project-img"
+                                alt="SecureCert" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=SecureCert'">
                         </div>
                         <div class="project-body">
@@ -887,7 +909,7 @@
                     <div class="project-card" data-category="data">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/53e6bad2-7d4e-4a9c-908d-35c29b343cf0"
-                                alt="Iris Species Classifier" class="project-img"
+                                alt="Iris Species Classifier" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Iris+Species+Classifier'">
                         </div>
                         <div class="project-body">
@@ -917,7 +939,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="assets/projectsimg/qrscanner.png" alt="Free QR Code Generator + Scanner"
-                                class="project-img"
+                                class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Free+QRCode+Generator+Scanner'">
                         </div>
                         <div class="project-body">
@@ -948,7 +970,7 @@
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
                             <img src="assets/projectsimg/faceandemotion.png"
-                                alt="Face and Emotion Recognition-Based Attendance System" class="project-img"
+                                alt="Face and Emotion Recognition-Based Attendance System" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Face+and+Emotion+Recognition-Based+Attendance+System'">
                         </div>
                         <div class="project-body">
@@ -978,7 +1000,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="assets/projectsimg/nielitecommerece.png" alt="Flask E-Commerce"
-                                class="project-img"
+                                class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Flask+E-Commerce'">
                         </div>
                         <div class="project-body">
@@ -1006,7 +1028,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/a7825311-0596-44b0-8b4b-918b62b50ae7"
-                                alt="360° NIELIT Image Gallery" class="project-img"
+                                alt="360° NIELIT Image Gallery" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=360+NIELIT+Image+Gallery'">
                         </div>
                         <div class="project-body">
@@ -1033,7 +1055,7 @@
                     <!-- Project 16 (Movie Recommender System) -->
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
-                            <img src="assets/projectsimg/movie.png" alt="Movie Recommender System" class="project-img"
+                            <img src="assets/projectsimg/movie.png" alt="Movie Recommender System" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Movie+Recommender+System'">
                         </div>
                         <div class="project-body">
@@ -1062,7 +1084,7 @@
                     <div class="project-card" data-category="ai">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/9fd44c11-a2c2-421d-b19f-919cf2f4094e"
-                                alt="Face Recognition Attendance System" class="project-img"
+                                alt="Face Recognition Attendance System" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Face+Recognition+Attendance+System'">
                         </div>
                         <div class="project-body">
@@ -1106,7 +1128,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/41654e2a-4735-4c26-a10d-ee31ae718e9f"
-                                alt="HRTC Bus Timetable" class="project-img"
+                                alt="HRTC Bus Timetable" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=HRTC+Bus+Timetable'">
                         </div>
                         <div class="project-body">
@@ -1135,7 +1157,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/dc1ca319-bbe5-4bf4-a47b-ec2f765c05a0"
-                                alt="Digital Restaurant Menu" class="project-img"
+                                alt="Digital Restaurant Menu" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Digital+Restaurant+Menu'">
                         </div>
                         <div class="project-body">
@@ -1163,7 +1185,7 @@
                     <div class="project-card" data-category="web">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/418202e7-8496-4d53-a2ec-0d5eddb767cf"
-                                alt=" FileMailer - Secure File Email Service" class="project-img"
+                                alt=" FileMailer - Secure File Email Service" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Files+mailer'">
                         </div>
                         <div class="project-body">
@@ -1190,7 +1212,7 @@
                     <div class="project-card" data-category="data">
                         <div class="project-img-wrapper">
                             <img src="https://github.com/user-attachments/assets/13838a50-71e5-411d-ac7c-034e5caac405"
-                                alt="Flask Web Scraper" class="project-img"
+                                alt="Flask Web Scraper" class="project-img" loading="lazy"
                                 onerror="this.src='https://placehold.co/600x400/222/FFF?text=Flask+Web+Scraper'">
                         </div>
                         <div class="project-body">
@@ -1213,6 +1235,11 @@
                         </div>
                     </div>
 
+                </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
                 </div>
             </div>
         </section>
@@ -1306,6 +1333,11 @@
                         </div>
                     </article>
                 </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -1325,6 +1357,11 @@
                 <div style="text-align:center; margin-top:3rem;">
                     <a href="https://lovnish.medium.com/" target="_blank" rel="noopener noreferrer"
                         class="hero-cta">Read More on Medium</a>
+                </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
                 </div>
             </div>
         </section>
@@ -1346,6 +1383,11 @@
                     <img class="github-stat-img" data-metric="contribution-streak"
                         src="https://raw.githubusercontent.com/lovnishverma/lovnishverma/main/assets/metrics/contribution-streak-dark.svg"
                         alt="Contribution Streak and 52-Week Activity" loading="lazy">
+                </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
                 </div>
             </div>
         </section>
@@ -1406,6 +1448,11 @@
                     <div class="dot active" onclick="setSlide(0)"></div>
                     <div class="dot" onclick="setSlide(1)"></div>
                 </div>
+                <div class="portfolio-more-wrapper">
+                    <button id="toggleProjectsBtn" class="filter-btn" onclick="toggleAllProjects()">
+                        Show All Projects (29)
+                    </button>
+                </div>
             </div>
         </section>
     </main>
@@ -1431,7 +1478,7 @@
             </div>
 
             
-<script src="https://apis.google.com/js/platform.js"></script>
+<script src="https://apis.google.com/js/platform.js" async defer></script>
 
             <div class="footer-col">
                 <h4>Support Me</h4>
@@ -1472,13 +1519,13 @@
 
                 <h4 style="margin-top:2rem;">Connect</h4>
                 <div class="social-links">
-                    <a href="https://www.linkedin.com/in/lovnishverma/" target="_blank" rel="noopener noreferrer"><i
+                    <a href="https://www.linkedin.com/in/lovnishverma/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
                             class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/LovnishVerma" target="_blank" rel="noopener noreferrer"><i
+                    <a href="https://github.com/LovnishVerma" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
                             class="fab fa-github"></i></a>
-                    <a href="https://www.x.com/lovnishofficial/" target="_blank" rel="noopener noreferrer"><i
+                    <a href="https://www.x.com/lovnishofficial/" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i
                             class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/lovnishofficial/" target="_blank" rel="noopener noreferrer"><i
+                    <a href="https://www.instagram.com/lovnishofficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
                             class="fab fa-instagram"></i></a>
                 </div>
             </div>
@@ -1511,11 +1558,12 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- Floating Buttons -->
-    <div class="whatsapp-float" onclick="window.open('https://wa.me/918894869371', '_blank')" title="Chat on WhatsApp">
+    <a href="https://wa.me/918894869371" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
+        aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
-    </div>
+    </a>
 
-    <button id="backToTop" onclick="scrollToTop()" title="Back to Top">
+    <button id="backToTop" onclick="scrollToTop()" aria-label="Back to Top" title="Back to Top">
         <i class="fas fa-arrow-up"></i>
     </button>
 
@@ -1533,6 +1581,7 @@
             initLoader();
             initTheme();
             initTypingEffect();
+            initProjectsDisplay();
             fetchMediumBlogs();
             initScrollEffects();
             checkCookies();
@@ -1545,10 +1594,9 @@
         // 1. LOADER
         function initLoader() {
             const loader = document.getElementById('page-loader');
-            setTimeout(() => {
-                loader.style.opacity = '0';
-                setTimeout(() => loader.style.display = 'none', 500);
-            }, 800);
+            if (!loader) return;
+            loader.style.opacity = '0';
+            setTimeout(() => { loader.style.display = 'none'; }, 250);
         }
 
         // 2. THEME HANDLING
@@ -1644,46 +1692,65 @@
             type();
         }
 
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str ?? '';
+            return div.innerHTML;
+        }
+
+        function sanitizeHttpUrl(url) {
+            try {
+                const parsed = new URL(url, window.location.href);
+                return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+            } catch {
+                return '#';
+            }
+        }
+
         // 5. MEDIUM BLOG FETCH (Show more posts (data.items.slice(0, 8)) Change the number 8 to desired count)
         async function fetchMediumBlogs() {
             const container = document.getElementById('blog-container');
+            const fallbackThumb = 'https://placehold.co/600x360/111111/00ff88?text=Medium+Article';
             try {
                 const response = await fetch(CONFIG.MEDIUM_RSS_URL);
                 const data = await response.json();
 
-                if (data.status === 'ok' && data.items.length > 0) {
-                    container.innerHTML = '';
-                    data.items.slice(0, 8).forEach(item => {
+                if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                    const cardsHtml = data.items.slice(0, 8).map(item => {
                         let imgUrl = item.thumbnail;
-                        if (!imgUrl) {
+                        if (!imgUrl && item.content) {
                             const imgMatch = item.content.match(/<img[^>]+src="([^">]+)"/);
-                            imgUrl = imgMatch ? imgMatch[1] : 'assets/blog-placeholder.jpg';
+                            imgUrl = imgMatch ? imgMatch[1] : fallbackThumb;
                         }
-                        const tempDiv = document.createElement('div');
-                        tempDiv.innerHTML = item.description;
-                        const textContent = tempDiv.textContent || tempDiv.innerText || "";
-                        const excerpt = textContent.substring(0, 100) + '...';
-                        const date = new Date(item.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                        imgUrl = sanitizeHttpUrl(imgUrl || fallbackThumb);
 
-                        const card = `
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = item.description || '';
+                        const textContent = tempDiv.textContent || tempDiv.innerText || "";
+                        const excerpt = escapeHtml(textContent.substring(0, 100)) + '...';
+                        const title = escapeHtml(item.title || 'Untitled Article');
+                        const safeLink = sanitizeHttpUrl(item.link);
+                        const date = escapeHtml(new Date(item.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }));
+
+                        return `
                             <article class="blog-card">
-                                <img src="${imgUrl}" alt="${item.title}" class="blog-thumb" onerror="this.style.background='#333'">
+                                <img src="${imgUrl}" alt="${title}" class="blog-thumb" loading="lazy" onerror="this.onerror=null;this.src='${fallbackThumb}'">
                                 <div class="blog-info">
                                     <span class="blog-date">${date}</span>
-                                    <h3 class="blog-title">${item.title}</h3>
+                                    <h3 class="blog-title">${title}</h3>
                                     <p class="blog-excerpt">${excerpt}</p>
-                                    <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="read-btn">Read Article <i class="fas fa-external-link-alt"></i></a>
+                                    <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="read-btn">Read Article <i class="fas fa-external-link-alt"></i></a>
                                 </div>
                             </article>
                         `;
-                        container.innerHTML += card;
-                    });
+                    }).join('');
+                    container.innerHTML = cardsHtml;
                 } else {
                     throw new Error("No feed items found");
                 }
             } catch (error) {
                 console.warn("Medium fetch failed, loading static fallbacks.", error);
-                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); width:100%;">Unable to load dynamic blogs. <a href="https://lovnish.medium.com/" style="color:var(--primary)">Visit Medium Profile</a></p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); width:100%;">Unable to load dynamic blogs. <a href="https://lovnish.medium.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">Visit Medium Profile</a></p>`;
             }
         }
 
@@ -1699,21 +1766,68 @@
             });
         }
 
-        // 7. FILTER PROJECTS
-        function filterProjects(cat, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        // 7. FILTER PROJECTS & SHOW MORE
+        const INITIAL_PROJECTS_COUNT = 6;
+        let showAllProjects = false;
+        let currentProjectCategory = 'all';
+
+        function applyProjectVisibility(immediate = false) {
             const projects = document.querySelectorAll('.project-card');
+            const toggleBtn = document.getElementById('toggleProjectsBtn');
+            let matchedCount = 0;
+
             projects.forEach(p => {
-                if (cat === 'all' || p.dataset.category === cat) {
+                if (p._hideTimer) {
+                    clearTimeout(p._hideTimer);
+                    p._hideTimer = null;
+                }
+                const matchesCategory = currentProjectCategory === 'all' || p.dataset.category === currentProjectCategory;
+                const shouldShow = matchesCategory && (currentProjectCategory !== 'all' || showAllProjects || matchedCount < INITIAL_PROJECTS_COUNT);
+                if (matchesCategory) matchedCount++;
+
+                if (shouldShow) {
                     p.style.display = 'flex';
-                    setTimeout(() => { p.style.opacity = '1'; p.style.transform = 'scale(1)'; }, 50);
+                    if (immediate) {
+                        p.style.opacity = '1';
+                        p.style.transform = 'scale(1)';
+                    } else {
+                        setTimeout(() => { p.style.opacity = '1'; p.style.transform = 'scale(1)'; }, 30);
+                    }
                 } else {
                     p.style.opacity = '0';
                     p.style.transform = 'scale(0.9)';
-                    setTimeout(() => p.style.display = 'none', 300);
+                    if (immediate) {
+                        p.style.display = 'none';
+                    } else {
+                        p._hideTimer = setTimeout(() => { p.style.display = 'none'; }, 300);
+                    }
                 }
             });
+
+            if (toggleBtn) {
+                if (currentProjectCategory === 'all' && matchedCount > INITIAL_PROJECTS_COUNT) {
+                    toggleBtn.style.display = 'inline-flex';
+                    toggleBtn.textContent = showAllProjects ? 'Show Fewer Projects' : `Show All Projects (${matchedCount})`;
+                } else {
+                    toggleBtn.style.display = 'none';
+                }
+            }
+        }
+
+        function initProjectsDisplay() {
+            applyProjectVisibility(true);
+        }
+
+        function toggleAllProjects() {
+            showAllProjects = !showAllProjects;
+            applyProjectVisibility(false);
+        }
+
+        function filterProjects(cat, btn) {
+            document.querySelectorAll('.filter-btn[onclick^="filterProjects"]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentProjectCategory = cat;
+            applyProjectVisibility(false);
         }
 
         // 8. CONTACT FORM HANDLER (Using Formspree)
