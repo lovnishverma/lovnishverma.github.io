@@ -108,7 +108,7 @@
 }
 </script>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261206">
 
 </head>
 
@@ -2223,12 +2223,12 @@
             }, 6000);
         }
 
-        // 12. THEME-MATCHED CUSTOM CURSOR (Desktop fine pointer only, zero idle RAF)
+        // 12. THEME-MATCHED CUSTOM CURSOR (Desktop mouse/trackpad only, zero idle RAF)
         function initCustomCursor() {
-            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            if (!finePointer.matches || reducedMotion.matches) return;
+            const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
+            if (!canHover) return;
 
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
             const dot = document.getElementById('cursorDot');
             const ring = document.getElementById('cursorRing');
             if (!dot || !ring) return;
@@ -2258,7 +2258,17 @@
                 }
             };
 
-            document.addEventListener('mousemove', (e) => {
+            const onPointerMove = (e) => {
+                if (e.pointerType && e.pointerType !== 'mouse') {
+                    if (initialized) {
+                        document.documentElement.classList.remove('custom-cursor-active');
+                        dot.classList.remove('cursor-visible');
+                        ring.classList.remove('cursor-visible');
+                        initialized = false;
+                    }
+                    return;
+                }
+
                 mouseX = e.clientX;
                 mouseY = e.clientY;
                 dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
@@ -2273,19 +2283,30 @@
                     ring.classList.add('cursor-visible');
                 }
 
-                const useNative = e.target && e.target.closest(nativeCursorSelector);
-                dot.classList.toggle('cursor-hidden', Boolean(useNative));
-                ring.classList.toggle('cursor-hidden', Boolean(useNative));
+                const el = e.target instanceof Element ? e.target : null;
+                const useNative = el ? Boolean(el.closest(nativeCursorSelector)) : false;
+                dot.classList.toggle('cursor-hidden', useNative);
+                ring.classList.toggle('cursor-hidden', useNative);
 
-                const isHover = !useNative && e.target && Boolean(e.target.closest(interactiveSelector));
+                const isHover = !useNative && el ? Boolean(el.closest(interactiveSelector)) : false;
                 dot.classList.toggle('is-hovering', isHover);
                 ring.classList.toggle('is-hovering', isHover);
 
-                if (!rafId) rafId = requestAnimationFrame(renderRing);
-            }, { passive: true });
+                if (reducedMotion.matches) {
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+                } else if (!rafId) {
+                    rafId = requestAnimationFrame(renderRing);
+                }
+            };
 
-            document.addEventListener('mousedown', () => ring.classList.add('is-pressed'), { passive: true });
-            document.addEventListener('mouseup', () => ring.classList.remove('is-pressed'), { passive: true });
+            const moveEvent = 'PointerEvent' in window ? 'pointermove' : 'mousemove';
+            document.addEventListener(moveEvent, onPointerMove, { passive: true });
+            document.addEventListener('pointerdown', (e) => {
+                if (!e.pointerType || e.pointerType === 'mouse') ring.classList.add('is-pressed');
+            }, { passive: true });
+            document.addEventListener('pointerup', () => ring.classList.remove('is-pressed'), { passive: true });
 
             document.addEventListener('mouseleave', () => {
                 dot.classList.remove('cursor-visible');

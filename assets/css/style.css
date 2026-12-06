@@ -1669,7 +1669,7 @@
             will-change: transform, opacity;
         }
 
-        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        @media (any-hover: hover) and (any-pointer: fine) {
             html.custom-cursor-active,
             html.custom-cursor-active * {
                 cursor: none !important;
