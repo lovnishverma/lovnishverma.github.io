@@ -1,575 +1,84 @@
-# 🌐 Lovnish Verma – Personal Portfolio Website
+# Lovnish Verma — Portfolio Website
 
-Welcome to the source code repository for my personal website: [lovnishverma.in](https://www.lovnishverma.in/) or [lovnishverma.github.io](https://lovnishverma.github.io) .
+Source code for my personal portfolio and living developer resume: **[www.lovnishverma.in](https://www.lovnishverma.in/)** (hosted via GitHub Pages).
 
-This is a fully responsive and SEO-optimized portfolio site designed using **HTML, CSS, and JavaScript**. It highlights my expertise in AI, ML, and full-stack development with live projects, contact integration, and advanced metadata for better discovery.
+Built with semantic **HTML5**, modern **CSS3** (dark/light theming), and **Vanilla JavaScript**, showcasing my work as a **System Engineer @ IIT Ropar** and **AI/ML & Full-Stack Engineer (Ex-Project Engineer, NIELIT Ropar)**.
 
----
+[![Live Site](https://img.shields.io/badge/Live-lovnishverma.in-00ff88?style=for-the-badge)](https://www.lovnishverma.in/)
+[![GitHub](https://img.shields.io/badge/GitHub-200%2B%20Repos-181717?style=for-the-badge&logo=github)](https://github.com/lovnishverma)
+[![Google Scholar](https://img.shields.io/badge/Research-6%20Papers-4285F4?style=for-the-badge&logo=google-scholar)](https://scholar.google.com/citations?user=shVaSG4AAAAJ&hl=en)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00ccff?style=for-the-badge)](LICENSE)
 
-<img width="617" height="770" alt="Screenshot 2026-02-03 192512" src="https://github.com/user-attachments/assets/6460eb73-8196-4e22-814a-3729785fb87f" />
-
-
-## 🚀 Features
-
-- ✅ Clean and modern responsive UI/UX
-- 🧠 AI/ML and full-stack project showcases with previews
-- 🔍 SEO Optimized with meta tags, Open Graph, Twitter Cards, and JSON-LD
-- 🌐 Google Search Console integrated (site verified)
-- 🗺️ Sitemap and `robots.txt` for better indexing
-- ♿ Accessibility support with ARIA labels and semantic HTML
-- 📱 Contact options: WhatsApp, Email, Call
-- 💬 Professional testimonials
-- ☕ [Buy Me a Coffee](https://www.buymeacoffee.com/lovnishverma) support section
-- 🚀 Page Speed Optimized (Lazy loading, compressed images)
-- 📊 Rich Snippets enabled with structured data
+![Portfolio Preview](og-image.jpg)
 
 ---
 
-## 📡 SEO & Web Presence Highlights
+## Highlights & Features
 
-| Feature                     | Status       | Impact                           |
-|----------------------------|--------------|----------------------------------|
-| Meta Tags                  | ✅ Done       | Better SERP appearance          |
-| Canonical Link             | ✅ Added      | Prevents duplicate content      |
-| Open Graph Tags (Facebook) | ✅ Enabled    | Rich social media previews     |
-| Twitter Card Tags          | ✅ Enabled    | Enhanced Twitter sharing       |
-| JSON-LD Structured Data    | ✅ Added      | Rich snippets & knowledge panel |
-| Google Search Console      | ✅ Verified   | Search performance tracking    |
-| `sitemap.xml`              | ✅ Submitted  | Better crawling & indexing     |
-| `robots.txt`               | ✅ Added      | Crawler guidance               |
-| Lazy Image Loading         | ✅ Enabled    | Faster page load times         |
-| ARIA Accessibility         | ✅ Followed   | Better UX & SEO rankings       |
-| Local SEO Tags             | ✅ Added      | Location-based searches        |
-| Core Web Vitals            | 🟡 Optimizing | Page experience signals        |
+- **Dark / Light Theme + System Integration:** Persistent theme toggle synced with CSS variables, `color-scheme`, dynamic GitHub metric SVGs, mobile browser `theme-color`, and a theme-matched custom `404.html`.
+- **40 Curated Projects with Search & Case Studies:** Ranked by engineering weight with category filters (`All`, `AI/ML`, `Web Dev`, `Data Science`), live keyword search, a collapsible 8-card initial view, and interactive **Case Study** modals (*Problem → Architecture → Impact*).
+- **Core Stack & Credentials:** Categorized **Technical Skills Matrix**, **Professional Experience** timeline, **Research & Publications** (with 1-click BibTeX citation copy), and **Honors & Certifications** (SIH 2025 Evaluator, Paranox 2.0 2nd Runner-Up out of 1,552 teams, NVIDIA Jetson Nano, MIT/CITI).
+- **Live Integrations:** Dynamic Medium blog feed, live GitHub statistics, Formspree contact form, 1-click **Copy Email**, and a Firebase Realtime Database visitor counter.
+- **Performance & Mobile Optimization:**
+  - Resized **WebP** images and SVG project banners with `loading="lazy"` and `<link rel="preload">` for the hero avatar.
+  - GPU-friendly hero orbit (`will-change: transform`), `content-visibility: auto` for below-the-fold sections, and `prefers-reduced-motion` support.
+  - Deferred third-party scripts (Font Awesome with iOS `setTimeout` fallback, `IntersectionObserver` for Medium/YouTube, idle-loaded Firebase).
+  - Desktop-only theme-matched cursor halo (`any-hover: hover` & `any-pointer: fine`) and iPhone safe-area inset support.
+- **SEO & PWA Ready:** Canonical URLs, Open Graph (`1672x941`), Twitter `summary_large_image`, JSON-LD `Person` schema, `sitemap.xml`, `robots.txt`, and `site.webmanifest`.
 
 ---
 
-## 📁 Project Structure
+## Flagship Projects Featured
 
-```bash
+| Project | Domain | Highlights |
+| :--- | :--- | :--- |
+| **[Mission RAFTAAR](https://missionraftaar.org/)** | Statewide EdTech & LMS | Zero-dependency PHP 8 + MySQL (PDO) LMS serving 425 Govt. schools across 23 Punjab districts (81,800+ LOC) |
+| **[SightLine](https://github.com/lovnishverma/sightline)** | Assistive VLMs / Research | Reference-anchored scene-change gating for energy-aware assistive VLMs (NICEDT-2027 Oral) |
+| **[AMD GatePass](https://amd-gatepass.web.app/)** | Android & Cloud | Clean Architecture Android + Web app with Firestore state machine, HMAC-SHA256 QR, and Cloud Functions v2 |
+| **[NIELIT Ropar AI Assistant](https://lovnishverma-nielit-assistant.hf.space/)** | Fine-Tuned SLM | Domain-adapted Meta Llama-3.2-1B (LoRA SFT) with CPU-friendly streaming inference |
+| **[G.K. Almirah](https://gkalmirah.com/)** | E-Commerce & AR | Production WooCommerce HPOS storefront with DOMPDF GST invoicing and 1:1 WebRTC AR visualizer |
+| **[PDF RAG Chatbot](https://lovnishverma-pdf-rag-chatbot.hf.space)** | GenAI / RAG | Question-answering over PDFs using Groq + Llama 3.3, LangChain, and FAISS |
+| **[PGI-SAATHI](https://www.lovnishverma.in/PGI-SAATHI/)** | Civic / Healthcare PWA | Multilingual, offline-ready hospital navigation and visit guidance for PGIMER Chandigarh |
+| **[Jetson Face Recognition Attendance](https://github.com/lovnishverma/FaceRecognition-Attendance)** | Edge AI / CV | CUDA-accelerated Dlib + OpenCV GPU pipeline achieving 30+ FPS on 4GB NVIDIA Jetson Nano/Orin |
+
+---
+
+## Repository Structure
+
+```text
 lovnishverma.github.io/
-├── index.html          # Main HTML content with SEO optimization
-├── sitemap.xml         # XML sitemap for search engines
-├── robots.txt          # Bot crawler instructions
-├── assets/             # Optimized images, icons, testimonials
-│   ├── SVGIcons/       # Technology stack icons (SVG format)
-│   ├── images/         # Compressed project screenshots
-│   └── favicon/        # Favicon in multiple sizes
-├── README.md           # This comprehensive guide
-└── .github/            # GitHub Actions (optional)
-    └── workflows/      # Auto-deployment scripts
+├── index.html                   # Main single-page portfolio & inline app logic
+├── 404.html                     # Theme-matched, mobile-friendly custom 404 page
+├── site.webmanifest             # PWA manifest for mobile/desktop icons
+├── og-image.jpg                 # Open Graph social preview banner (1672x941)
+├── CNAME                        # Custom domain (www.lovnishverma.in)
+├── sitemap.xml                  # Search engine sitemap
+├── robots.txt                   # Crawler directives
+├── assets/
+│   ├── css/style.css            # Core styles, dark/light themes, responsive rules
+│   ├── projectsimg/             # WebP screenshots & SVG project banners
+│   ├── SVGIcons/                # Tech stack SVGs for the hero orbit
+│   ├── testimonials/            # Endorsement avatars (WebP)
+│   ├── Lovnish_Verma_Resume.pdf # Printable resume PDF
+│   └── lovnish_verma.webp       # Optimized hero portrait
+└── LICENSE                      # MIT License
 ```
 
 ---
 
-## 🧠 Live Projects
+## Connect
 
-### AI/ML Projects
-* 🧠 [Brain Tumor Prediction (Hugging Face)](https://huggingface.co/spaces/LovnishVerma/braintumor) - Deep learning model for medical imaging
-* 🩺 [Diabetes Prediction App](https://lovnishverma-diabetes.hf.space/) - ML-powered health assessment tool
-* 📚 [Advanced Goodreads Recommender](https://lovnishverma-book-recommendations.hf.space/) - Discover your next favorite book with AI-powered recommendations
-* 📝 [Flask To-Do Notes App](https://flaskmongo.glitch.me/) - Full-stack web application
-
-### Development Repositories
-* 💻 [All Open Source Projects](https://github.com/LovnishVerma) - 140+ repositories
-
----
-
-## 📊 Advanced SEO Implementation Guide
-
-### 🎯 Keyword Strategy
-
-**Primary Keywords:**
-- AI developer Chandigarh
-- Machine learning engineer India
-- Data scientist portfolio
-- Python developer Himachal Pradesh
-
-**Long-tail Keywords:**
-- Brain tumor detection AI model
-- Diabetes prediction machine learning
-- Flask MongoDB web application
-- TensorFlow deep learning projects
-
-### 📈 Technical SEO Checklist
-
-#### Core Web Vitals Optimization
-- [ ] **Largest Contentful Paint (LCP)** < 2.5s
-- [ ] **First Input Delay (FID)** < 100ms
-- [ ] **Cumulative Layout Shift (CLS)** < 0.1
-
-#### Image Optimization
-```html
-<!-- Responsive images with WebP format -->
-<picture>
-  <source srcset="image.webp" type="image/webp">
-  <img src="image.jpg" alt="Descriptive alt text" loading="lazy">
-</picture>
-```
-
-#### Schema.org Implementation
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Lovnish Verma",
-  "jobTitle": "AI/ML Developer & Data Scientist",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Freelance"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Chandigarh",
-    "addressRegion": "Himachal Pradesh",
-    "addressCountry": "IN"
-  }
-}
-```
+- **Website:** [www.lovnishverma.in](https://www.lovnishverma.in/)
+- **LinkedIn:** [linkedin.com/in/lovnishverma](https://www.linkedin.com/in/lovnishverma/)
+- **GitHub:** [github.com/lovnishverma](https://github.com/lovnishverma)
+- **Hugging Face:** [huggingface.co/lovnishverma](https://huggingface.co/lovnishverma)
+- **Kaggle:** [kaggle.com/princelv84](https://www.kaggle.com/princelv84)
+- **Google Scholar:** [Scholar Profile](https://scholar.google.com/citations?user=shVaSG4AAAAJ&hl=en)
+- **ORCID:** [0009-0009-3992-030X](https://orcid.org/0009-0009-3992-030X)
+- **Email:** [princelv84@gmail.com](mailto:princelv84@gmail.com)
 
 ---
 
-## 📬 Contact Me
+## License
 
-* 📱 WhatsApp: [Click to Message](https://wa.me/918894869371)
-* 📧 Email: [princelv84@gmail.com](mailto:princelv84@gmail.com)
-* 🌍 Location: Himachal Pradesh, India
-* 🧑‍💼 LinkedIn: [linkedin.com/in/lovnishverma](https://www.linkedin.com/in/lovnishverma/)
-* 💻 GitHub: [github.com/LovnishVerma](https://github.com/LovnishVerma)
-* 🐦 Twitter: [x.com/lovnishofficial](https://www.x.com/lovnishofficial/)
-* 📷 Instagram: [instagram.com/lovnishofficial](https://www.instagram.com/lovnishofficial/)
-
----
-
-## ☕ Support Me
-
-If you appreciate my work, feel free to support me here:
-
-[![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/lovnishverma)
-
----
-
-## 🧑‍🏫 Complete Guide: Create Your SEO-Optimized Portfolio on GitHub
-
-### 🛠️ Step-by-step Implementation:
-
-#### 1. **Create a GitHub Account & Repository**
-
-```bash
-# Go to https://github.com/join and create account
-# Create repository named: yourusername.github.io
-# Make it public for GitHub Pages
-```
-
-#### 2. **Basic HTML Structure with SEO**
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
-    <title>Your Name - AI Developer & Data Scientist | Portfolio 2025</title>
-    <meta name="description" content="Expert AI/ML Developer specializing in machine learning, deep learning, and intelligent systems. 3+ years experience, 100+ projects.">
-    <meta name="keywords" content="AI developer, machine learning engineer, data scientist, Python developer, your location">
-    <meta name="author" content="Your Name">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://yourusername.github.io/">
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Your Name - AI Developer Portfolio">
-    <meta property="og:description" content="Expert AI/ML Developer with proven track record">
-    <meta property="og:image" content="https://yourusername.github.io/assets/profile.jpg">
-    <meta property="og:url" content="https://yourusername.github.io/">
-    <meta property="og:type" content="website">
-    
-    <!-- Twitter Card Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Your Name - AI Developer">
-    <meta name="twitter:description" content="Expert AI/ML Developer portfolio">
-    <meta name="twitter:image" content="https://yourusername.github.io/assets/profile.jpg">
-</head>
-<body>
-    <!-- Your content here -->
-</body>
-</html>
-```
-
-#### 3. **Advanced SEO Files**
-
-**Create `sitemap.xml`:**
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://yourusername.github.io/</loc>
-    <lastmod>2025-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://yourusername.github.io/assets/profile.jpg</image:loc>
-      <image:title>Your Name - AI Developer</image:title>
-    </image:image>
-  </url>
-  <!-- Add more URLs for different sections -->
-</urlset>
-```
-
-**Create `robots.txt`:**
-```txt
-User-agent: *
-Allow: /
-Disallow: /assets/private/
-
-# Sitemap location
-Sitemap: https://yourusername.github.io/sitemap.xml
-
-# Crawl delay (optional)
-Crawl-delay: 1
-```
-
-#### 4. **JSON-LD Structured Data**
-
-```html
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Your Name",
-  "jobTitle": "AI/ML Developer & Data Scientist",
-  "description": "Expert in artificial intelligence and machine learning",
-  "url": "https://yourusername.github.io/",
-  "image": "https://yourusername.github.io/assets/profile.jpg",
-  "email": "your.email@gmail.com",
-  "telephone": "+91-XXXXXXXXXX",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Your City",
-    "addressRegion": "Your State",
-    "addressCountry": "IN"
-  },
-  "sameAs": [
-    "https://www.linkedin.com/in/yourprofile/",
-    "https://github.com/yourusername",
-    "https://twitter.com/yourhandle"
-  ],
-  "knowsAbout": [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Deep Learning",
-    "Python Programming",
-    "Data Science"
-  ]
-}
-</script>
-```
-
----
-
-## 🔍 Google Search Console Setup Guide
-
-### Step 1: Verify Your Website
-
-1. Go to: [Google Search Console](https://search.google.com/search-console)
-2. Click **"Start Now"** → **"Add Property"**
-3. Choose **URL Prefix**: `https://yourusername.github.io`
-4. Select **HTML Tag Verification**
-5. Copy the meta tag: `<meta name="google-site-verification" content="YOUR_CODE">`
-6. Add it to your `<head>` section
-7. Click **"Verify"**
-
-### Step 2: Submit Sitemap
-
-1. In Search Console, go to **"Sitemaps"**
-2. Enter: `sitemap.xml`
-3. Click **"Submit"**
-
-### Step 3: Request Indexing
-
-1. Go to **"URL Inspection"**
-2. Enter your homepage URL
-3. Click **"Request Indexing"**
-
----
-
-## 🚀 Performance Optimization Tips
-
-### Image Optimization
-```bash
-# Use WebP format for better compression
-# Compress images before uploading
-# Use appropriate sizes (max 1920px width for hero images)
-```
-
-### CSS & JavaScript Optimization
-```html
-<!-- Minify CSS and JS files -->
-<!-- Use defer attribute for non-critical JS -->
-<script src="script.js" defer></script>
-
-<!-- Preload critical resources -->
-<link rel="preload" href="style.css" as="style">
-<link rel="preload" href="assets/fonts/main.woff2" as="font" type="font/woff2" crossorigin>
-```
-
-### Lazy Loading Implementation
-```html
-<!-- For images -->
-<img src="image.jpg" alt="Description" loading="lazy">
-
-<!-- For iframes -->
-<iframe src="video.html" loading="lazy"></iframe>
-```
-
----
-
-## 📊 SEO Monitoring & Analytics
-
-### Essential Tools to Track:
-
-1. **Google Search Console**
-   - Search performance
-   - Index coverage
-   - Core Web Vitals
-
-2. **Google Analytics 4**
-   ```html
-   <!-- Add to <head> -->
-   <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-   <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-     gtag('config', 'GA_MEASUREMENT_ID');
-   </script>
-   ```
-
-3. **PageSpeed Insights**
-   - Monitor Core Web Vitals
-   - Track performance scores
-
-### Key Metrics to Monitor:
-- **Organic traffic growth**
-- **Keyword ranking positions**
-- **Click-through rates (CTR)**
-- **Page load speed**
-- **Mobile usability**
-
----
-
-## 🎯 Advanced SEO Strategies
-
-### Content Marketing for Developers
-
-1. **Create a Blog Section**
-   ```bash
-   # Add blog/ directory
-   ├── blog/
-   │   ├── index.html
-   │   ├── ai-trends-2025.html
-   │   ├── machine-learning-guide.html
-   │   └── python-tips.html
-   ```
-
-2. **Target Long-tail Keywords**
-   - "How to build AI models with TensorFlow"
-   - "Best practices for machine learning deployment"
-   - "Python vs R for data science"
-
-3. **Create Tutorial Content**
-   - Step-by-step AI project guides
-   - Code snippets with explanations
-   - Video tutorials (embedded from YouTube)
-
-### Local SEO for Freelancers
-
-```html
-<!-- Add local business schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Your Name - AI/ML Development Services",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Your City",
-    "addressRegion": "Your State",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "YOUR_LATITUDE",
-    "longitude": "YOUR_LONGITUDE"
-  },
-  "priceRange": "$$",
-  "telephone": "+91-XXXXXXXXXX"
-}
-</script>
-```
-
----
-
-## 🔧 GitHub Actions for SEO Automation
-
-### Auto-sitemap Generation
-
-Create `.github/workflows/sitemap.yml`:
-
-```yaml
-name: Generate Sitemap
-
-on:
-  push:
-    branches: [ main ]
-
-jobs:
-  sitemap_job:
-    runs-on: ubuntu-latest
-    name: Generate a sitemap
-
-    steps:
-    - name: Checkout the repo
-      uses: actions/checkout@v2
-      with:
-        fetch-depth: 0
-
-    - name: Generate the sitemap
-      id: sitemap
-      uses: cicirello/generate-sitemap@v1
-      with:
-        base-url-path: https://yourusername.github.io/
-        
-    - name: Commit and push sitemap
-      run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add sitemap.xml
-        git commit -m "Auto-update sitemap" || exit 0
-        git push
-```
-
----
-
-## 📈 Measuring SEO Success
-
-### KPIs to Track Monthly:
-
-| Metric | Target | Tool |
-|--------|--------|------|
-| Organic Traffic | +20% MoM | Google Analytics |
-| Keyword Rankings | Top 10 for primary keywords | Search Console |
-| Page Load Speed | < 3 seconds | PageSpeed Insights |
-| Core Web Vitals | All green | Search Console |
-| Backlinks | +5 quality links/month | Ahrefs/SEMrush |
-
-### Reporting Template:
-
-```markdown
-## Monthly SEO Report - [Month Year]
-
-### Traffic Overview
-- Organic Sessions: [Number] (+/-% vs last month)
-- New Users: [Number] (+/-% vs last month)
-- Average Session Duration: [Time]
-
-### Keyword Performance
-- Top Performing Keywords:
-  1. [Keyword] - Position [X] - [Clicks] clicks
-  2. [Keyword] - Position [X] - [Clicks] clicks
-
-### Technical SEO
-- Page Speed Score: [Score]/100
-- Core Web Vitals: [Pass/Fail]
-- Index Coverage: [X] pages indexed
-
-### Action Items for Next Month
-- [ ] Optimize page speed
-- [ ] Create new content for [keyword]
-- [ ] Fix any indexing issues
-```
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 🤝 Contributing
-
-If you find this guide helpful and want to contribute:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your improvements
-4. Submit a pull request
-
-### Contributors Welcome For:
-- SEO strategy improvements
-- Performance optimizations
-- Accessibility enhancements
-- Code quality improvements
-
----
-
-### 📌 Created & Maintained by [Lovnish Verma](https://lovnishverma.github.io)
-
-**Connect with me:**
-- 💼 [LinkedIn](https://www.linkedin.com/in/lovnishverma/)
-- 🐙 [GitHub](https://github.com/LovnishVerma)
-- 🐦 [Twitter](https://www.x.com/lovnishofficial/)
-- 📧 [Email](mailto:princelv84@gmail.com)
-
----
-
-### ✅ Advanced SEO Checklist
-
-#### Technical SEO
-- [x] HTTPS enabled (GitHub Pages default)
-- [x] Mobile-responsive design
-- [x] Fast loading speed (< 3 seconds)
-- [x] Proper URL structure
-- [x] XML sitemap submitted
-- [x] Robots.txt configured
-- [x] Canonical URLs set
-- [x] Schema markup implemented
-
-#### On-Page SEO
-- [x] Optimized title tags
-- [x] Meta descriptions
-- [x] Header tag hierarchy (H1, H2, H3)
-- [x] Alt text for images
-- [x] Internal linking strategy
-- [x] Keyword optimization
-- [x] Content quality and length
-
-#### Off-Page SEO
-- [ ] Social media integration
-- [ ] Guest posting opportunities
-- [ ] Directory submissions
-- [ ] Community participation (GitHub, Stack Overflow)
-- [ ] Professional networking (LinkedIn)
-
-#### Local SEO (for Freelancers)
-- [x] Google My Business profile
-- [x] Local keyword targeting
-- [x] Location pages
-- [x] Local schema markup
-- [x] Citations and directories
-
-### 🎓 Pro Tips for Developer Portfolios
-
-1. **Showcase Live Projects**: Always include working demos
-2. **Use Technical Keywords**: Include programming languages and frameworks
-3. **Create Case Studies**: Explain your problem-solving process
-4. **Include Testimonials**: Social proof builds trust
-5. **Regular Updates**: Keep your portfolio current with new projects
-6. **Performance First**: Fast-loading sites rank better
-7. **Mobile Optimization**: Most traffic comes from mobile devices
-8. **Analytics Tracking**: Monitor what works and what doesn't
-
-Remember: SEO is a long-term strategy. Be patient and consistent with your efforts!
+This project is open source under the [MIT License](LICENSE).
