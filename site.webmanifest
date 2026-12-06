@@ -1,0 +1,21 @@
+{
+  "name": "Lovnish Verma — System Engineer & AI/ML Portfolio",
+  "short_name": "Lovnish Verma",
+  "description": "Portfolio of Lovnish Verma — System Engineer at IIT Ropar, AI/ML & Full-Stack Engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#00ff88",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

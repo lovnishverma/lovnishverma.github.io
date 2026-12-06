@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" id="themeColorMeta" />
     <meta name="google-site-verification" content="6LXGQp1AM1BbZAD8hGIdRZosN6dBokITCRz1VKWKwus" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin>
@@ -41,6 +42,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="https://www.lovnishverma.in/android-chrome-192x192.png">
     <link rel="apple-touch-icon" href="https://www.lovnishverma.in/apple-touch-icon.png">
     <link rel="shortcut icon" href="https://www.lovnishverma.in/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
 
     <!-- External Libraries -->
     <script>
@@ -261,21 +263,21 @@
                         <h3>AI & Machine Learning</h3>
                         <p>End-to-end ML pipeline development, Predictive Modeling, NLP, and Computer Vision solutions
                             using TensorFlow & PyTorch.</p>
-                        <span class="service-link">View Projects <i class="fas fa-arrow-right"></i></span>
+                        <a href="#portfolio" class="service-link" onclick="event.preventDefault(); event.stopPropagation(); jumpToProjectCategory('ai');">View Projects <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="service-card" onclick="switchService(1)">
                         <i class="fas fa-laptop-code service-icon"></i>
                         <h3>Web Development</h3>
                         <p>Full-stack web applications with responsive frontend (React, Tailwind) and robust backend
                             architecture (Django, FastAPI).</p>
-                        <span class="service-link">View Projects <i class="fas fa-arrow-right"></i></span>
+                        <a href="#portfolio" class="service-link" onclick="event.preventDefault(); event.stopPropagation(); jumpToProjectCategory('web');">View Projects <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <div class="service-card" onclick="switchService(2)">
                         <i class="fas fa-chart-line service-icon"></i>
                         <h3>Data Science</h3>
                         <p>Turning raw data into business intelligence through advanced analytics, visualization, and
                             statistical modeling.</p>
-                        <span class="service-link">View Projects <i class="fas fa-arrow-right"></i></span>
+                        <a href="#portfolio" class="service-link" onclick="event.preventDefault(); event.stopPropagation(); jumpToProjectCategory('data');">View Projects <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="intro-display">
@@ -1785,30 +1787,31 @@
             });
         }
 
+        function applyThemeState(theme) {
+            const toggle = document.getElementById('themeToggle');
+            const icon = toggle ? toggle.querySelector('i') : null;
+            const themeMeta = document.getElementById('themeColorMeta');
+
+            document.documentElement.setAttribute('data-theme', theme);
+            if (themeMeta) {
+                themeMeta.setAttribute('content', theme === 'light' ? '#f4f7f6' : '#0a0a0a');
+            }
+            if (icon) {
+                icon.classList.replace(theme === 'light' ? 'fa-moon' : 'fa-sun', theme === 'light' ? 'fa-sun' : 'fa-moon');
+            }
+            syncMetricImages(theme);
+        }
+
         function initTheme() {
             const toggle = document.getElementById('themeToggle');
-            const icon = toggle.querySelector('i');
-
-            // Check saved theme
             if (localStorage.getItem('theme') === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                icon.classList.replace('fa-moon', 'fa-sun');
-                syncMetricImages('light');
+                applyThemeState('light');
             }
 
             toggle.addEventListener('click', () => {
-                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-                if (isLight) {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                    icon.classList.replace('fa-sun', 'fa-moon');
-                    syncMetricImages('dark');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                    localStorage.setItem('theme', 'light');
-                    icon.classList.replace('fa-moon', 'fa-sun');
-                    syncMetricImages('light');
-                }
+                const nextTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                localStorage.setItem('theme', nextTheme);
+                applyThemeState(nextTheme);
             });
         }
 
@@ -2008,9 +2011,15 @@
 
         function filterProjects(cat, btn) {
             document.querySelectorAll('.filter-btn[onclick^="filterProjects"]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
             currentProjectCategory = cat;
             applyProjectVisibility(false);
+        }
+
+        function jumpToProjectCategory(cat) {
+            const targetBtn = document.querySelector(`.filter-btn[onclick^="filterProjects('${cat}'"]`);
+            filterProjects(cat, targetBtn);
+            document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         // 8. CONTACT FORM HANDLER (Using Formspree)
