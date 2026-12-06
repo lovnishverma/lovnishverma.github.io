@@ -110,7 +110,7 @@
 }
 </script>
 
-    <link rel="stylesheet" href="assets/css/style.css?v=20261206c">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261206d">
 
 </head>
 
@@ -1647,61 +1647,35 @@
                     </article>
                 </div>
 
-                <!-- HONORS, EVALUATOR ROLES & CERTIFICATIONS -->
+                <!-- LICENSES, HONORS & CERTIFICATIONS (42) -->
                 <div class="awards-section" id="awards">
                     <div class="awards-header">
-                        <span class="section-subtitle">Recognition &amp; Credentials</span>
-                        <h3>Honors &amp; Certifications</h3>
+                        <span class="section-subtitle">Recognition &amp; Verified Credentials</span>
+                        <h3>Licenses &amp; Certifications (42)</h3>
                     </div>
-                    <div class="awards-grid">
-                        <div class="award-card highlight">
-                            <div class="award-icon"><i class="fas fa-award"></i></div>
-                            <div>
-                                <span class="award-date">Dec 2025</span>
-                                <h4>Evaluator — Smart India Hackathon 2025</h4>
-                                <p>National Screening Round Evaluator appointed by Govt. of India &amp; AICTE.</p>
-                            </div>
+                    <div class="portfolio-toolbar">
+                        <div class="filter-controls">
+                            <button class="filter-btn active" onclick="filterCertificates('all', this)">All (42)</button>
+                            <button class="filter-btn" onclick="filterCertificates('ai', this)">AI / ML &amp; Research</button>
+                            <button class="filter-btn" onclick="filterCertificates('honors', this)">Honors &amp; Judging</button>
+                            <button class="filter-btn" onclick="filterCertificates('dev', this)">Software &amp; Data</button>
+                            <button class="filter-btn" onclick="filterCertificates('other', this)">Security &amp; Digital</button>
                         </div>
-                        <div class="award-card highlight">
-                            <div class="award-icon"><i class="fas fa-trophy"></i></div>
-                            <div>
-                                <span class="award-date">Nov 2025</span>
-                                <h4>2nd Runner-Up — Paranox 2.0 National Hackathon</h4>
-                                <p>Ranked top 3 out of 1,552 competing projects nationwide with SmartLane AI.</p>
-                            </div>
+                        <div class="project-search-wrap">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="certSearch" class="project-search-input"
+                                placeholder="Search 42 certificates (e.g. Cisco, MCP, NVIDIA, freeCodeCamp)..."
+                                aria-label="Search certifications" oninput="handleCertSearch(this.value)">
                         </div>
-                        <div class="award-card">
-                            <div class="award-icon"><i class="fas fa-microchip"></i></div>
-                            <div>
-                                <span class="award-date">Nov 2025</span>
-                                <h4>NVIDIA — AI on Jetson Nano Competency</h4>
-                                <p>Verified edge-AI deployment and GPU inference competency certification.</p>
-                            </div>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-icon"><i class="fas fa-shield-alt"></i></div>
-                            <div>
-                                <span class="award-date">Feb 2026</span>
-                                <h4>MIT Affiliates (CITI) — Human Research</h4>
-                                <p>Certified in ethical human-subject research methodologies and compliance.</p>
-                            </div>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-icon"><i class="fab fa-python"></i></div>
-                            <div>
-                                <span class="award-date">Jan – Feb 2026</span>
-                                <h4>Python Developer (~300h) &amp; Cisco Essentials</h4>
-                                <p>freeCodeCamp Python Developer Certification &amp; Cisco / OpenEDG Python Institute.</p>
-                            </div>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-icon"><i class="fas fa-certificate"></i></div>
-                            <div>
-                                <span class="award-date">HP LIFE · Microsoft &amp; DSCI</span>
-                                <h4>Critical Thinking in the AI Era &amp; CyberShikshaa</h4>
-                                <p>Applied AI reasoning (HP Foundation) and cybersecurity fundamentals (Microsoft/DSCI).</p>
-                            </div>
-                        </div>
+                    </div>
+                    <p id="certEmptyState" class="project-empty-state" style="display:none;">
+                        No matching certificates found. Try another keyword or switch back to All (42).
+                    </p>
+                    <div class="awards-grid" id="awardsGrid"></div>
+                    <div class="portfolio-more-wrapper">
+                        <button id="toggleCertsBtn" class="filter-btn" onclick="toggleAllCertificates()">
+                            Show All Certificates (42)
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1977,6 +1951,7 @@
             initTheme();
             initTypingEffect();
             initProjectsDisplay();
+            initCertificatesDisplay();
             initScrollEffects();
             initSectionTracking();
             initDeferredWidgets();
@@ -2256,6 +2231,137 @@
             const targetBtn = document.querySelector(`.filter-btn[onclick^="filterProjects('${cat}'"]`);
             filterProjects(cat, targetBtn);
             document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 7A. LICENSES & CERTIFICATIONS (42 LinkedIn Credentials, Search & Show More)
+        const CERTIFICATES = [
+            { title: 'Evaluator — Smart India Hackathon (SIH 2025)', issuer: 'All India Council for Technical Education (AICTE)', date: 'Issued Dec 2025', cat: 'honors', icon: 'fas fa-award', highlight: true, url: 'https://sih.gov.in/download/?cid=eb9a7be38fbea62d649f6a26f94d6192' },
+            { title: 'Honorable Judge — NIELIT Summer of Code (NSOC)', issuer: 'NIELIT', date: 'Issued Apr 2026', cat: 'honors', icon: 'fas fa-gavel', highlight: true },
+            { title: 'Team - Outstanding Performance (Paranox 2.0 · 2nd Runner-Up)', issuer: 'Campus Ninjas', date: 'Issued Nov 2025', cat: 'honors', icon: 'fas fa-trophy', highlight: true, id: 'Paranox 2.0 2nd Runner Up (Team)' },
+            { title: 'Introduction to Model Context Protocol', issuer: 'Anthropic', date: 'Issued Jan 2026', cat: 'ai', icon: 'fas fa-brain', highlight: true, id: 'cd9kqy5jnuxz', url: 'https://verify.skilljar.com/c/cd9kqy5jnuxz' },
+            { title: 'Getting Started with AI on Jetson Nano', issuer: 'NVIDIA', date: 'Issued Jan 2025', cat: 'ai', icon: 'fas fa-microchip', highlight: true, id: '_SMMCkJuTvGTGRZ4HPswog', url: 'https://learn.nvidia.com/certificates?id=5W-iD39hSdWlLcmYM6vy-g' },
+            { title: 'Certified Master Trainer — Foundation of AI Technology (NIE/SSC/N1017) v1.0', issuer: 'NIELIT', date: 'Issued Apr 2026 · Expires Apr 2028', cat: 'ai', icon: 'fas fa-chalkboard-teacher', highlight: true, id: 'TOMT/NIE/SSC/N1017V1.0/020426/TR673209/323560', url: 'https://admin.skillindiadigital.gov.in/documentverificationbyQR?content=P0NhbmRpZGF0ZSBOYW1lID0gTG92bmlzaCB2ZXJtYSYmQ2FuZGlkYXRlIElEID0gVFI2NzMyMDkmJlNlY3RvciBOYW1lID0gTmF0aW9uYWwgSW5zdGl0dXRlIG9mIEVs' },
+            { title: 'Fundamentals of MCP', issuer: 'Hugging Face', date: 'Issued Nov 2025', cat: 'ai', icon: 'fas fa-robot', highlight: true, id: 'LovnishVerma', url: 'https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/LovnishVerma/2025-11-04.png' },
+            { title: 'AI Agents Fundamentals', issuer: 'Hugging Face', date: 'Issued Nov 2025', cat: 'ai', icon: 'fas fa-robot', highlight: true, id: 'LovnishVerma', url: 'https://huggingface.co/agents-course' },
+
+            { title: 'Python Essentials 2', issuer: 'Cisco', date: 'Issued Jul 2026', cat: 'dev', icon: 'fab fa-python', url: 'https://www.credly.com/badges/c18cb24d-cc2f-47e9-ae9a-67e2becb47a9/linked_in_profile' },
+            { title: 'Data Analytics Essentials', issuer: 'Cisco', date: 'Issued Jul 2026', cat: 'dev', icon: 'fas fa-chart-bar', url: 'https://www.credly.com/badges/0fbf34fb-b410-4553-a572-bcdfec34edf7/linked_in_profile' },
+            { title: 'AI and Career Empowerment', issuer: 'University of Maryland - Robert H. Smith School of Business', date: 'Issued Jun 2026', cat: 'ai', icon: 'fas fa-university', url: 'https://umd.catalog.instructure.com/certificates/ai-and-career-empowerment-81805.pdf' },
+            { title: 'Python Developer Certification', issuer: 'freeCodeCamp', date: 'Issued Feb 2026', cat: 'dev', icon: 'fab fa-python', id: 'lovnish-pyv9', url: 'https://freecodecamp.org/certification/lovnish/python-v9' },
+            { title: 'Responsive Web Design', issuer: 'freeCodeCamp', date: 'Issued Apr 2026', cat: 'dev', icon: 'fas fa-laptop-code', id: 'lovnish-rwdv9', url: 'https://freecodecamp.org/certification/lovnish/responsive-web-design-v9' },
+            { title: 'Data or Specimens Only Research', issuer: 'CITI Program (MIT Affiliates)', date: 'Issued Feb 2026 · Expires Feb 2029', cat: 'ai', icon: 'fas fa-flask', id: '75206945', url: 'https://www.citiprogram.org/verify/?wf6af402d-c243-4605-955b-fde7f2b5392f-75206945' },
+            { title: 'Critical Thinking in the AI Era', issuer: 'HP LIFE', date: 'Issued Feb 2026', cat: 'ai', icon: 'fas fa-lightbulb', url: 'https://www.life-global.org/certificate/573555a9-c568-4596-b0f1-babfb70082fc' },
+            { title: 'Python Essentials 1', issuer: 'Cisco', date: 'Issued Jan 2026', cat: 'dev', icon: 'fab fa-python', url: 'https://www.credly.com/badges/312250ec-49f1-4310-ae95-25af22cfe74c/linked_in_profile' },
+            { title: 'Certificate of Achievement — Paranox 2.0 Top 40 Finalist', issuer: 'Campus Ninjas', date: 'Issued Nov 2025', cat: 'honors', icon: 'fas fa-medal', id: 'Paranox 2.0 – Top 40 Finalist', url: 'https://paranox.techxninjas.com/result' },
+            { title: 'NICEDT-2026 Conference Participation', issuer: 'nicedt.org', date: 'Issued Jan 2026', cat: 'ai', icon: 'fas fa-book-open', url: 'https://nicedt.org/' },
+            { title: 'ORCID iD Researcher Profile', issuer: 'ORCID', date: 'Verified Researcher ID', cat: 'ai', icon: 'fab fa-orcid', id: '0009-0009-3992-030X', url: 'https://orcid.org/0009-0009-3992-030X' },
+            { title: 'BRIEA National Student Competition 2025', issuer: 'Briea', date: 'Issued Oct 2025', cat: 'honors', icon: 'fas fa-award' },
+            { title: 'Certificate of Paper Presentation — Pioneering Advances in AI, ML & Big Data', issuer: 'NIELIT', date: 'Issued Feb 2025', cat: 'ai', icon: 'fas fa-file-alt' },
+            { title: 'Certificate of Paper Presentation — Explainable AI for Web & Text Mining', issuer: 'NIELIT', date: 'Issued Feb 2025', cat: 'ai', icon: 'fas fa-file-alt' },
+            { title: 'Certificate of Paper Presentation (NICEDT)', issuer: 'nicedt.org', date: 'Conference Presentation', cat: 'ai', icon: 'fas fa-file-alt', url: 'https://nicedt.org/' },
+            { title: 'Certificate of Paper Presentation (NICEDT II)', issuer: 'nicedt.org', date: 'Conference Presentation', cat: 'ai', icon: 'fas fa-file-alt', url: 'https://nicedt.org/' },
+            { title: 'Work Based Learning (WBL) — NIELIT Chandigarh', issuer: 'NIELIT / AICTE', date: 'Issued Jan 2024', cat: 'dev', icon: 'fas fa-briefcase', id: 'CERTIFICATE65af811b844971706000667', url: 'https://internship.aicte-india.org/certificate_view.php?certificate_id=CERTIFICATE65af811b844971706000667' },
+            { title: 'CyberShikshaa Fundamentals', issuer: 'Microsoft', date: 'Issued Nov 2023', cat: 'other', icon: 'fas fa-shield-alt' },
+            { title: 'Ethical Hacking Essentials (EHE)', issuer: 'CodeRed (EC-Council)', date: 'Issued Sep 2023', cat: 'other', icon: 'fas fa-user-secret', id: '7d0e1d65-516c-4d17-8100-4a2416432d4e', url: 'https://codered.eccouncil.org/certificate/7d0e1d65-516c-4d17-8100-4a2416432d4e' },
+            { title: 'Network Defense Essentials (NDE)', issuer: 'CodeRed (EC-Council)', date: 'Issued Sep 2023', cat: 'other', icon: 'fas fa-network-wired', id: '272cae2a-0a07-44f4-9976-ba7acbd1b9d0', url: 'https://codered.eccouncil.org/certificate/272cae2a-0a07-44f4-9976-ba7acbd1b9d0' },
+            { title: 'Introduction to Dark Web, Anonymity, and Cryptocurrency', issuer: 'CodeRed (EC-Council)', date: 'Issued Sep 2023', cat: 'other', icon: 'fas fa-lock', id: '941e40d9-5138-4049-a5c7-2c4f28277709', url: 'https://codered.eccouncil.org/certificate/941e40d9-5138-4049-a5c7-2c4f28277709' },
+            { title: 'Python Programming', issuer: 'ThinkNEXT Technologies Pvt. Ltd.', date: 'Issued Aug 2023', cat: 'dev', icon: 'fab fa-python', id: '717795', url: 'https://www.thinknexttraining.com/VerifyCertificate.aspx' },
+            { title: 'Basic Certificate Course in Augmented & Virtual Reality', issuer: 'FutureSkills Prime', date: 'Issued Jun 2023', cat: 'dev', icon: 'fas fa-vr-cardboard' },
+            { title: 'The Complete 2022 Web Development Bootcamp', issuer: 'Udemy', date: 'Issued Sep 2022', cat: 'dev', icon: 'fas fa-code', id: 'UC-c3befcb8-6ab7-42f9-b8ee-ffa321850fbb', url: 'https://www.udemy.com/certificate/UC-c3befcb8-6ab7-42f9-b8ee-ffa321850fbb/' },
+            { title: 'Email Marketing Certified', issuer: 'HubSpot Academy', date: 'Issued May 2020 · Expired Jun 2022', cat: 'other', icon: 'fas fa-envelope-open-text', id: 'e5bc37d0f60d4504a11bb84c904e7d93', url: 'https://hubspot-academy.s3.amazonaws.com/prod/tracks/user-certificates/e5bc37d0f60d4504a11bb84c904e7d93-1589050743968.png' },
+            { title: 'Social Media Certified', issuer: 'HubSpot Academy', date: 'Issued May 2020 · Expired Jun 2022', cat: 'other', icon: 'fas fa-share-alt', id: '2f599f5052324e328f92c4265ec3c9ee', url: 'https://hubspot-academy.s3.amazonaws.com/prod/tracks/user-certificates/2f599f5052324e328f92c4265ec3c9ee-1589049072009.png' },
+            { title: 'Content Marketing Certificate', issuer: 'HubSpot Academy', date: 'Issued May 2020 · Expired Jun 2022', cat: 'other', icon: 'fas fa-pen-nib', id: '516761b09afa48ffb1205dc39c5a143d', url: 'https://hubspot-academy.s3.amazonaws.com/prod/tracks/user-certificates/516761b09afa48ffb1205dc39c5a143d-1589006132452.png' },
+            { title: 'Digital Skills: Social Media', issuer: 'Accenture', date: 'Issued May 2020', cat: 'other', icon: 'fas fa-bullhorn', url: 'https://www.futurelearn.com/certificates/mtgx6wd' },
+            { title: 'Create a Professional Online Presence', issuer: 'University of Leeds & Institute of Coding', date: 'Issued May 2020', cat: 'other', icon: 'fas fa-globe', url: 'https://www.futurelearn.com/certificates/g8tgy36' },
+            { title: 'Google Analytics Individual Qualification', issuer: 'Google', date: 'Issued Apr 2020 · Expired Apr 2021', cat: 'other', icon: 'fas fa-chart-line', id: '49280266' },
+            { title: 'Google Ads Display Certification', issuer: 'Google', date: 'Issued Apr 2020 · Expired Apr 2021', cat: 'other', icon: 'fas fa-ad', id: '49278642' },
+            { title: 'IAB Digital Marketing and Media Foundations Certification', issuer: 'The Open University', date: 'Issued Apr 2020', cat: 'other', icon: 'fas fa-certificate', id: 'TUS XJA DFH', url: 'https://learndigital.withgoogle.com/digitalunlocked/validate-certificate-code' },
+            { title: 'COVID-19: Operational Planning Guidelines & Partners Platform', issuer: 'World Health Organization (WHO)', date: 'Issued Apr 2020', cat: 'other', icon: 'fas fa-medkit' },
+            { title: 'Internet Safety', issuer: 'learnfree.org', date: 'Issued Apr 2020', cat: 'other', icon: 'fas fa-user-shield' }
+        ];
+
+        const INITIAL_CERTS_COUNT = 8;
+        let showAllCerts = false;
+        let currentCertCategory = 'all';
+        let currentCertQuery = '';
+
+        function initCertificatesDisplay() {
+            const grid = document.getElementById('awardsGrid');
+            if (!grid) return;
+
+            grid.innerHTML = CERTIFICATES.map(cert => {
+                const safeTitle = escapeHtml(cert.title);
+                const safeIssuer = escapeHtml(cert.issuer);
+                const safeDate = escapeHtml(cert.date);
+                const idBadge = cert.id ? `<span class="cert-id">ID: ${escapeHtml(cert.id)}</span>` : '';
+                const verifyBtn = cert.url
+                    ? `<a href="${sanitizeHttpUrl(cert.url)}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <i class="fas fa-external-link-alt"></i></a>`
+                    : '';
+
+                return `
+                    <article class="award-card${cert.highlight ? ' highlight' : ''}" data-cert-cat="${cert.cat}">
+                        <div class="award-icon"><i class="${cert.icon}"></i></div>
+                        <div class="award-content">
+                            <span class="award-date">${safeDate}</span>
+                            <h4>${safeTitle}</h4>
+                            <p class="award-issuer">${safeIssuer}</p>
+                            ${(idBadge || verifyBtn) ? `<div class="cert-meta">${idBadge}${verifyBtn}</div>` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            applyCertificatesVisibility();
+        }
+
+        function applyCertificatesVisibility() {
+            const cards = document.querySelectorAll('#awardsGrid .award-card');
+            const toggleBtn = document.getElementById('toggleCertsBtn');
+            const emptyState = document.getElementById('certEmptyState');
+            const isSearching = currentCertQuery.length > 0;
+            let matchedCount = 0;
+
+            cards.forEach(card => {
+                const matchesCat = currentCertCategory === 'all' || card.dataset.certCat === currentCertCategory;
+                const matchesSearch = !isSearching || card.textContent.toLowerCase().includes(currentCertQuery);
+                const matches = matchesCat && matchesSearch;
+                const shouldShow = matches && (isSearching || currentCertCategory !== 'all' || showAllCerts || matchedCount < INITIAL_CERTS_COUNT);
+                if (matches) matchedCount++;
+                card.style.display = shouldShow ? 'flex' : 'none';
+            });
+
+            if (emptyState) {
+                emptyState.style.display = matchedCount === 0 ? 'block' : 'none';
+            }
+
+            if (toggleBtn) {
+                if (!isSearching && currentCertCategory === 'all' && matchedCount > INITIAL_CERTS_COUNT) {
+                    toggleBtn.style.display = 'inline-flex';
+                    toggleBtn.textContent = showAllCerts ? 'Show Fewer Certificates' : `Show All Certificates (${matchedCount})`;
+                } else {
+                    toggleBtn.style.display = 'none';
+                }
+            }
+        }
+
+        function toggleAllCertificates() {
+            showAllCerts = !showAllCerts;
+            applyCertificatesVisibility();
+            if (!showAllCerts) {
+                document.getElementById('awards')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function filterCertificates(cat, btn) {
+            document.querySelectorAll('#awards .filter-btn[onclick^="filterCertificates"]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            currentCertCategory = cat;
+            applyCertificatesVisibility();
+        }
+
+        function handleCertSearch(val) {
+            currentCertQuery = (val || '').trim().toLowerCase();
+            applyCertificatesVisibility();
         }
 
         // 7B. COPY EMAIL, CITATIONS & CASE STUDY MODAL
@@ -2610,7 +2716,7 @@
             let rafId = null;
             let initialized = false;
 
-            const interactiveSelector = 'a, button, .service-card, .project-card, .publication-card, .blog-card, .filter-btn, .dot, .tech-icon';
+            const interactiveSelector = 'a, button, .service-card, .project-card, .publication-card, .award-card, .blog-card, .filter-btn, .dot, .tech-icon';
             const hideHaloSelector = 'input, textarea, select, iframe, .youtube-subscribe';
 
             const renderRing = () => {

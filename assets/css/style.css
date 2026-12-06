@@ -1997,6 +1997,49 @@
             line-height: 1.5;
         }
 
+        .award-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .award-issuer {
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 0.75rem;
+            margin-top: auto;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+        }
+
+        .cert-id {
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem;
+            word-break: break-all;
+        }
+
+        .cert-verify-link {
+            color: var(--primary);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .cert-verify-link:hover {
+            color: var(--secondary);
+        }
+
         /* FOOTER INLINE COPY BUTTON */
         .btn-copy-inline {
             background: rgba(0, 255, 136, 0.1);
