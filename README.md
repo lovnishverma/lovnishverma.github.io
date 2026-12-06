@@ -17,13 +17,13 @@ Built with semantic **HTML5**, modern **CSS3** (dark/light theming), and **Vanil
 
 - **Dark / Light Theme + System Integration:** Persistent theme toggle synced with CSS variables, `color-scheme`, dynamic GitHub metric SVGs, mobile browser `theme-color`, and a theme-matched custom `404.html`.
 - **40 Curated Projects with Search & Case Studies:** Ranked by engineering weight with category filters (`All`, `AI/ML`, `Web Dev`, `Data Science`), live keyword search, a collapsible 8-card initial view, and interactive **Case Study** modals (*Problem → Architecture → Impact*).
-- **Core Stack & Credentials:** Categorized **Technical Skills Matrix**, **Professional Experience** timeline, **Research & Publications** (with 1-click BibTeX citation copy), and **Honors & Certifications** (SIH 2025 Evaluator, Paranox 2.0 2nd Runner-Up out of 1,552 teams, NVIDIA Jetson Nano, MIT/CITI).
+- **Core Stack & Credentials:** Categorized **Technical Skills Matrix**, **Professional Experience** timeline, **Research & Publications** (with 1-click BibTeX citation copy), and all **42 LinkedIn Licenses & Certifications** with category filters, live search, `Show All Certificates (42)` toggle, and verification links.
 - **Live Integrations:** Dynamic Medium blog feed, live GitHub statistics, Formspree contact form, 1-click **Copy Email**, and a Firebase Realtime Database visitor counter.
 - **Performance & Mobile Optimization:**
   - Resized **WebP** images and SVG project banners with `loading="lazy"` and `<link rel="preload">` for the hero avatar.
   - GPU-friendly hero orbit (`will-change: transform`), `content-visibility: auto` for below-the-fold sections, and `prefers-reduced-motion` support.
   - Deferred third-party scripts (Font Awesome with iOS `setTimeout` fallback, `IntersectionObserver` for Medium/YouTube, idle-loaded Firebase).
-  - Desktop-only theme-matched cursor halo (`any-hover: hover` & `any-pointer: fine`) and iPhone safe-area inset support.
+- **Desktop & Mobile Polish:** Theme-matched cursor halo (`any-hover: hover` & `any-pointer: fine`), responsive Alan Turing & Enigma footer artwork (`footer-bg.webp` / `footer-bg-mobile.webp`), and iPhone safe-area inset support.
 - **SEO & PWA Ready:** Canonical URLs, Open Graph (`1672x941`), Twitter `summary_large_image`, JSON-LD `Person` schema, `sitemap.xml`, `robots.txt`, and `site.webmanifest`.
 
 ---
@@ -55,12 +55,15 @@ lovnishverma.github.io/
 ├── sitemap.xml                  # Search engine sitemap
 ├── robots.txt                   # Crawler directives
 ├── assets/
-│   ├── css/style.css            # Core styles, dark/light themes, responsive rules
-│   ├── projectsimg/             # WebP screenshots & SVG project banners
-│   ├── SVGIcons/                # Tech stack SVGs for the hero orbit
-│   ├── testimonials/            # Endorsement avatars (WebP)
-│   ├── Lovnish_Verma_Resume.pdf # Printable resume PDF
-│   └── lovnish_verma.webp       # Optimized hero portrait
+│   ├── css/style.css               # Core styles, dark/light themes, responsive rules
+│   ├── projectsimg/                # WebP screenshots & SVG project banners
+│   ├── SVGIcons/                   # Tech stack SVGs for the hero orbit
+│   ├── testimonials/               # Endorsement avatars (WebP)
+│   ├── footer-bg.webp              # Desktop footer background (Alan Turing & Enigma)
+│   ├── footer-bg-mobile.webp       # Mobile portrait footer background
+│   ├── Lovnish_Verma_Resume.pdf    # 2-page printable resume PDF
+│   ├── Lovnish_Verma_Resume.docx   # Source resume DOCX
+│   └── lovnish_verma.webp          # Optimized hero portrait
 └── LICENSE                      # MIT License
 ```
 
