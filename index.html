@@ -39,12 +39,18 @@
     <!-- External Libraries -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            requestIdleCallback(() => {
+            const loadFontAwesome = () => {
                 const fa = document.createElement("script");
                 fa.src = "https://kit.fontawesome.com/e674bba739.js";
                 fa.crossOrigin = "anonymous";
                 document.body.appendChild(fa);
-            });
+            };
+
+            if ("requestIdleCallback" in window) {
+                requestIdleCallback(loadFontAwesome);
+            } else {
+                setTimeout(loadFontAwesome, 1);
+            }
         });
     </script>
 
