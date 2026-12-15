@@ -2,7 +2,7 @@
 
 Source code for my personal portfolio and living developer resume: **[www.lovnishverma.in](https://www.lovnishverma.in/)** (hosted via GitHub Pages).
 
-Built with semantic **HTML5**, modern **CSS3** (dark/light theming), and **Vanilla JavaScript**, showcasing my work as a **System Engineer @ IIT Ropar** and **AI/ML & Full-Stack Engineer (Ex-Project Engineer, NIELIT Ropar)**.
+Built with semantic **HTML5**, modern **CSS3** (dark/light theming), and **Vanilla JavaScript**, showcasing my work as a **System Engineer @ IIT Ropar** and **AI/ML & Full-Stack Engineer (Ex-Project Engineer, National Institute of Electronics and Information Technology, Ropar)**.
 
 [![Live Site](https://img.shields.io/badge/Live-lovnishverma.in-00ff88?style=for-the-badge)](https://www.lovnishverma.in/)
 [![GitHub](https://img.shields.io/badge/GitHub-200%2B%20Repos-181717?style=for-the-badge&logo=github)](https://github.com/lovnishverma)
