@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" id="themeColorMeta" />
+
+  <title>Original Thoughts &amp; Quotes — Lovnish Verma</title>
+  <meta name="description"
+    content="A personal literary archive of original thoughts, reflections, and quotations written by Lovnish Verma, software developer and independent writer." />
+  <meta name="author" content="Lovnish Verma" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.lovnishverma.in/quotes/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lovnish Verma" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://www.lovnishverma.in/quotes/" />
+  <meta property="og:title" content="Original Thoughts &amp; Quotes — Lovnish Verma" />
+  <meta property="og:description"
+    content="A personal literary archive of original thoughts and quotations written by Lovnish Verma." />
+  <meta property="og:image" content="https://www.lovnishverma.in/og-image.jpg?v=2" />
+  <meta property="og:image:alt" content="Lovnish Verma — Original Thoughts &amp; Quotes Archive" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@lovnishofficial" />
+  <meta name="twitter:creator" content="@lovnishofficial" />
+  <meta name="twitter:title" content="Original Thoughts &amp; Quotes — Lovnish Verma" />
+  <meta name="twitter:description"
+    content="A personal literary archive of original thoughts and quotations written by Lovnish Verma." />
+  <meta name="twitter:image" content="https://www.lovnishverma.in/og-image.jpg?v=2" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+
+  <!-- Prevent theme flash -->
+  <script>
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+
+  <link rel="stylesheet" href="/quotes/styles.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.lovnishverma.in/quotes/",
+    "url": "https://www.lovnishverma.in/quotes/",
+    "name": "Original Thoughts & Quotes — Lovnish Verma",
+    "description": "A personal literary archive of original thoughts and quotations written by Lovnish Verma.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.lovnishverma.in/#person",
+      "name": "Lovnish Verma",
+      "url": "https://www.lovnishverma.in/",
+      "sameAs": [
+        "https://www.linkedin.com/in/lovnishverma/",
+        "https://github.com/lovnishverma",
+        "https://www.x.com/lovnishofficial/"
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="navbar-brand" aria-label="Lovnish Verma Home">
+        <span class="brand-first">Lovnish</span>
+        <span class="brand-last">Verma</span>
+      </a>
+
+      <div class="nav-wrapper">
+        <nav aria-label="Quotes Navigation">
+          <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <ul class="navbar-menu" id="navbarMenu">
+            <li><a href="/" class="nav-link">Portfolio</a></li>
+            <li><a href="/quotes/" class="nav-link" aria-current="page">Quotes</a></li>
+            <li><a href="#author" class="nav-link">About Author</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          &#9789;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="reading-container">
+      <section class="archive-hero" aria-labelledby="archiveHeading">
+        <span class="eyebrow">Literary Archive</span>
+        <h1 class="archive-title" id="archiveHeading">Original Thoughts &amp; Quotes</h1>
+        <p class="archive-intro">
+          A curated personal archive of original reflections, observations, and aphorisms written by
+          <strong>Lovnish Verma</strong> — software developer and independent writer.
+        </p>
+        <div class="archive-meta-bar">
+          <span id="quoteCount">Loading archive...</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Ordered newest first</span>
+        </div>
+      </section>
+
+      <section class="quotes-section" aria-label="Published Quotations">
+        <div id="quotesList" class="quotes-list">
+          <noscript>
+            <div class="empty-state">
+              <p>Please enable JavaScript to view the interactive quotation archive, or visit an individual quote page directly.</p>
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <section id="author" class="author-profile" aria-labelledby="authorHeading">
+        <div class="author-profile-header">
+          <img src="/assets/lovnish_verma.webp" alt="Lovnish Verma" class="author-avatar" width="60" height="60"
+            loading="lazy" />
+          <div>
+            <h2 class="author-profile-title" id="authorHeading">About the Author — Lovnish Verma</h2>
+            <p class="author-profile-role">Software Developer &amp; Independent Writer</p>
+          </div>
+        </div>
+        <p class="author-profile-bio">
+          Lovnish Verma is a software developer and independent writer sharing original thoughts and reflections
+          on ambition, clarity, engineering, and deliberate living. This archive serves as a permanent home for his
+          written quotations.
+        </p>
+        <div class="author-profile-links">
+          <a href="/">Visit Full Portfolio</a>
+          <a href="https://github.com/LovnishVerma" target="_blank" rel="noopener noreferrer me">GitHub</a>
+          <a href="https://www.linkedin.com/in/lovnishverma/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+          <a href="https://www.x.com/lovnishofficial/" target="_blank" rel="noopener noreferrer me">X / Twitter</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Lovnish Verma. All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/quotes/">Quotes Archive</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/quotes/quotes.js"></script>
+  <script src="/quotes/app.js"></script>
+</body>
+
+</html>

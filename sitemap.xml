@@ -88,4 +88,17 @@
     <priority>0.64</priority>
   </url>
 
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/</loc>
+    <lastmod>2026-12-19T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/dream-big-sacrifice-wisely/</loc>
+    <lastmod>2026-12-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
 </urlset>
