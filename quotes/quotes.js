@@ -8,10 +8,15 @@
  * 4. `author` is optional and defaults to "Lovnish Verma" if omitted.
  * 5. Save and upload this file. No HTML or CSS edits required.
  */
-
 const DEFAULT_AUTHOR = "Lovnish Verma";
-
 const quotes = [
+  {
+    id: "002",
+    slug: "build-systems-worthy-of-trust",
+    text: "Don't just build systems that work. Build systems worthy of trust.",
+    author: "Lovnish Verma",
+    date: "2026-12-22"
+  },
   {
     id: "001",
     slug: "dream-big-sacrifice-wisely",
