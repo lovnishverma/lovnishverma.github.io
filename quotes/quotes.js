@@ -9,7 +9,22 @@
  * 5. Save and upload this file. No HTML or CSS edits required.
  */
 const DEFAULT_AUTHOR = "Lovnish Verma";
+
 const quotes = [
+  {
+    id: "004",
+    slug: "stay-humble-stay-curious-build",
+    text: "Stay humble, stay curious, and never underestimate what you can build.",
+    author: "Lovnish Verma",
+    date: "2026-12-25"
+  },
+  {
+    id: "003",
+    slug: "consistently-do-work-difficult-to-ignore",
+    text: "You don't need to look extraordinary. You need to consistently do work that is difficult to ignore.",
+    author: "Lovnish Verma",
+    date: "2026-12-24"
+  },
   {
     id: "002",
     slug: "build-systems-worthy-of-trust",
