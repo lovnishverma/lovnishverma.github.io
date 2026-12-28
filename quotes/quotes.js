@@ -28,43 +28,43 @@ const quotes = [
   },
   {
     id: "003",
-    slug: "surviving-failure-earns-reliance",
-    text: "Working once impresses a room; surviving failure earns reliance.",
+    slug: "trust-starts-when-something-breaks",
+    text: "A demo only shows what works on a good day. Trust starts when something breaks and your system doesn't.",
     author: "Lovnish Verma",
     date: "2026-12-19"
   },
   {
     id: "004",
-    slug: "erasing-complexity-proves-you-solved-it",
-    text: "Complexity proves you wrestled with a problem; erasing it proves you solved it.",
+    slug: "not-done-simplifying",
+    text: "If your solution still feels complicated to the person using it, you're probably not done simplifying it.",
     author: "Lovnish Verma",
     date: "2026-11-08"
   },
   {
     id: "005",
-    slug: "speed-accelerates-the-wrong-mistake",
-    text: "Chasing speed inside a misunderstood system only accelerates the wrong mistake.",
+    slug: "know-why-its-slow-first",
+    text: "Don't rush to make something faster until you actually know why it's slow.",
     author: "Lovnish Verma",
     date: "2026-11-25"
   },
   {
     id: "006",
-    slug: "careful-upkeep-earns-confidence",
-    text: "Big promises borrow confidence for a day; careful upkeep earns it for years.",
+    slug: "routine-work-sticks",
+    text: "People forget loud promises faster than you think. What sticks is how you handle the quiet, routine work afterward.",
     author: "Lovnish Verma",
     date: "2026-11-30"
   },
   {
     id: "007",
-    slug: "what-stays-unbuilt-protects-what-ships",
-    text: "Restraint shapes cleaner systems than cleverness: knowing what stays unbuilt protects everything that ships.",
+    slug: "features-that-dont-deserve-to-exist",
+    text: "Half of building well is deciding which features don't actually deserve to exist.",
     author: "Lovnish Verma",
     date: "2026-12-07"
   },
   {
     id: "008",
-    slug: "measure-ambition-by-what-it-keeps-intact",
-    text: "Measure ambition by what it keeps intact, not only by how high it climbs.",
+    slug: "dont-hate-the-life-you-built",
+    text: "Chase bigger goals, just make sure you don't end up hating the life you built to reach them.",
     author: "Lovnish Verma",
     date: "2026-12-13"
   },
@@ -77,22 +77,22 @@ const quotes = [
   },
   {
     id: "010",
-    slug: "steady-work-that-holds-its-weight",
-    text: "Trade the spectacle of looking exceptional for steady work that holds its weight when examined.",
+    slug: "work-that-holds-up-closely",
+    text: "Forget trying to look impressive. Just put out work that still looks solid after someone inspects it closely.",
     author: "Lovnish Verma",
     date: "2026-12-26"
   },
   {
     id: "011",
-    slug: "stop-shrinking-what-you-dare-to-build",
-    text: "Keep your ego small, keep your questions sharp, and stop shrinking the size of what you dare to build.",
+    slug: "give-yourself-more-credit",
+    text: "Stay open to being wrong, keep asking how things work, and give yourself more credit for what you can pull off.",
     author: "Lovnish Verma",
     date: "2026-11-18"
   },
   {
     id: "012",
-    slug: "let-steady-craft-multiply",
-    text: "Work away from the spotlight, study what breaks along the way, and let steady craft multiply over the years.",
+    slug: "results-wont-need-explaining",
+    text: "Most real progress happens offline, one small fix at a time. Give it a couple of years and the results won't need explaining.",
     author: "Lovnish Verma",
     date: "2026-11-01"
   }
