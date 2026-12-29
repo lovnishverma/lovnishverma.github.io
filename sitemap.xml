@@ -5,9 +5,10 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
+  <!-- Primary Portfolio -->
   <url>
     <loc>https://www.lovnishverma.in/</loc>
-    <lastmod>2026-12-06T18:22:00+00:00</lastmod>
+    <lastmod>2026-12-29T08:30:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
     <image:image>
@@ -20,12 +21,97 @@
     </image:image>
   </url>
 
+  <!-- Original Quotes Archive -->
   <url>
-    <loc>https://www.lovnishverma.in/assets/Lovnish_Verma_Resume.pdf</loc>
-    <lastmod>2026-12-06T18:22:00+00:00</lastmod>
+    <loc>https://www.lovnishverma.in/quotes/</loc>
+    <lastmod>2026-12-28T09:25:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- Individual Quotations -->
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/dream-big-sacrifice-wisely/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=work-that-holds-up-closely</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=trust-starts-when-something-breaks</loc>
+    <lastmod>2026-12-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=dont-hate-the-life-you-built</loc>
+    <lastmod>2026-12-13T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=features-that-dont-deserve-to-exist</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=routine-work-sticks</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=know-why-its-slow-first</loc>
+    <lastmod>2026-11-25T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=give-yourself-more-credit</loc>
+    <lastmod>2026-11-18T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=progress-over-appearance</loc>
+    <lastmod>2026-11-12T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=not-done-simplifying</loc>
+    <lastmod>2026-11-08T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=clarity-before-complexity</loc>
+    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.lovnishverma.in/quotes/view/?slug=results-wont-need-explaining</loc>
+    <lastmod>2026-11-01T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
+  <!-- Resume -->
+  <url>
+    <loc>https://www.lovnishverma.in/assets/Lovnish_Verma_Resume.pdf</loc>
+    <lastmod>2026-12-29T08:30:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Featured Live Projects -->
   <url>
     <loc>https://www.lovnishverma.in/PGI-SAATHI/</loc>
     <lastmod>2026-12-06T16:20:00+00:00</lastmod>
@@ -72,6 +158,7 @@
     <priority>0.80</priority>
   </url>
 
+  <!-- Karsog Subpages -->
   <url>
     <loc>https://www.lovnishverma.in/karsog/directory.html</loc>
     <lastmod>2025-12-01T00:59:35+00:00</lastmod>
@@ -86,19 +173,6 @@
     <loc>https://www.lovnishverma.in/karsog/analytics.html</loc>
     <lastmod>2025-12-01T00:59:35+00:00</lastmod>
     <priority>0.64</priority>
-  </url>
-
-  <url>
-    <loc>https://www.lovnishverma.in/quotes/</loc>
-    <lastmod>2026-12-19T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://www.lovnishverma.in/quotes/dream-big-sacrifice-wisely/</loc>
-    <lastmod>2026-12-19T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
   </url>
 
 </urlset>
